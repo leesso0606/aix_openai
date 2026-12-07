@@ -1,0 +1,5 @@
+Django>=5.2.20,<5.3
+openai>=2.54,<3
+pydantic>=2,<3
+Pillow>=11,<14
+python-dotenv>=1,<2

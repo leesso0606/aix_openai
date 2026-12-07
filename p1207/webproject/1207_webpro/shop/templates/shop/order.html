@@ -1,0 +1,9 @@
+{% extends "home/base.html" %}
+{% block content %}
+<h1>모의 주문 완료</h1>
+<p class="sub">주문 번호 {{ order.pk }} · {{ order.ordered_at|date:"Y.m.d H:i" }}</p>
+<div class="card"><h2>주문 상품</h2>
+{% for item in order.items.all %}<div class="row split"><strong>{{ item.product_name }} × {{ item.quantity }}</strong><span>{{ item.subtotal|floatformat:"0g" }}원</span></div>{% endfor %}</div>
+<div class="card"><h2>배송 정보</h2><p>{{ order.recipient_name }} · {{ order.phone }}</p><p>{{ order.shipping_address }}</p><strong>합계 {{ order.total|floatformat:"0g" }}원</strong></div>
+<a class="btn" href="{% url 'accounts:profile' %}">내 주문 내역</a>
+{% endblock %}

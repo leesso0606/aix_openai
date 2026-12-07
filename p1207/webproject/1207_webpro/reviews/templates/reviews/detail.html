@@ -1,0 +1,9 @@
+{% extends "home/base.html" %}
+{% block content %}
+<h1>{{ review.recipe.title }}</h1>
+<article class="card">
+{% if review.photo %}<img class="review-photo" src="{% url 'reviews:photo' review.pk %}" alt="{{ review.recipe.title }} 후기 사진">{% endif %}
+<p><span class="star" aria-label="5점 만점에 {{ review.rating }}점">{{ review.stars }}</span> · <time>{{ review.created_at|date:"Y.m.d" }}</time></p>{{ review.content|linebreaks }}
+</article>
+<a class="btn alt" href="{% url 'recipes:detail' review.recipe.pk %}">레시피 보기</a>
+{% endblock %}

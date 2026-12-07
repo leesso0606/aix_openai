@@ -1,0 +1,14 @@
+{% extends "home/base.html" %}
+{% block content %}
+<h1>내 냉장고</h1>
+<p class="sub">보유 재료와 포장지에 표시된 기한을 관리하세요.</p>
+<div class="row"><a class="btn" href="{% url 'pantry:scan' %}">사진·영수증으로 추가</a><a class="btn alt" href="{% url 'pantry:confirm' %}?mode=manual">직접 추가</a></div>
+<section class="section"><h2>보유 식재료</h2>
+{% for item in items %}
+<article class="card"><div class="row split"><strong>{{ item.name }}</strong><span>{% if item.quantity is not None %}{{ item.quantity|floatformat:"-2" }} {{ item.unit }}{% else %}수량 미입력{% endif %}</span></div>
+<p class="muted meta">{{ item.get_source_display }} · {% if item.expiry_date %}{{ item.expiry_date|date:"Y.m.d" }}{% if item.expiry_date < today %} (기한 경과){% endif %}{% else %}기한 미입력{% endif %}</p>
+<div class="row"><a href="{% url 'pantry:edit' item.pk %}">수정</a><form class="inline" method="post" action="{% url 'pantry:delete' item.pk %}">{% csrf_token %}<button class="btn alt" aria-label="{{ item.name }} 삭제">삭제</button></form></div></article>
+{% empty %}<p class="empty">저장한 재료가 없습니다.</p>{% endfor %}
+</section>
+<div class="section"><a class="btn wide" href="{% url 'recipes:recommend' %}">내 재료로 요리 추천받기</a></div>
+{% endblock %}

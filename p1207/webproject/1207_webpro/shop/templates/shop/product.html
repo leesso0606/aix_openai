@@ -1,0 +1,11 @@
+{% extends "home/base.html" %}
+{% block content %}
+<a href="{% url 'shop:index' %}?category={{ product.category }}">← 장보기</a>
+<div class="section card"><span class="chip">{{ product.get_category_display }}</span>
+<h1 style="margin-top:10px">{{ product.icon }} {{ product.name }}</h1>
+<p>{{ product.description }}</p><h2>{{ product.price|floatformat:"0g" }}원</h2>
+{% if product.recipe %}<p><a href="{% url 'recipes:detail' product.recipe.pk %}">관련 레시피 보기</a></p>{% endif %}
+<form class="fields" method="post" action="{% url 'shop:update' product.pk %}">
+{% csrf_token %}<div><label for="quantity">구매 수량</label><input id="quantity" type="number" name="quantity" min="1" max="99" value="1" required></div><button class="btn wide">장바구니에 담기</button>
+</form></div>
+{% endblock %}

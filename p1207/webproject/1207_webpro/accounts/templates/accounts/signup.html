@@ -1,0 +1,6 @@
+{% extends "home/base.html" %}
+{% block content %}
+<h1>회원가입</h1>
+<form class="card fields" method="post">{% csrf_token %}{{ form.as_div }}
+<button class="btn wide">가입하기</button></form>
+{% endblock %}

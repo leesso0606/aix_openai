@@ -1,0 +1,38 @@
+{% extends "home/base.html" %}
+{% block head %}
+<style>
+.recipe-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:start}.recipe-options label{font-size:.77rem}.recipe-options select{padding:8px 4px;font-size:.82rem}.recipe-options .wide{grid-column:1/-1}.result summary{cursor:pointer;color:var(--green);font-weight:800}.ingredient-row{padding:9px 0;border-bottom:1px solid var(--line)}.ingredient-row:last-child{border-bottom:0}.food{display:inline-grid;place-items:center;background:var(--sage);border-radius:13px;width:45px;height:45px;font-size:1.4rem}
+</style>
+{% endblock %}
+{% block content %}
+<h1>오늘의 요리 추천</h1>
+<p class="sub">보유 재료와 조리 조건에 맞는 레시피를 골라드립니다.</p>
+<form method="get" class="card recipe-options">
+{{ form.as_div }}<button class="btn wide">추천 조건 적용</button>
+</form>
+<div class="row">{% if stock %}{% for name in stock %}<span class="chip">{{ name }}</span>{% endfor %}{% else %}<small>등록한 재료가 없어 기본 레시피를 보여드립니다.</small>{% endif %}</div>
+<div class="row" style="margin-top:10px"><a href="{% url 'pantry:scan' %}">재료 추가</a>{% if request.session.extra_ingredients %}<form class="inline" method="post" action="{% url 'recipes:clear' %}">{% csrf_token %}<button class="btn alt">임시 재료 비우기</button></form>{% endif %}</div>
+<section class="section" aria-label="추천 결과">
+{% for result in results %}
+<article class="card result">
+<div class="row"><span class="food" aria-hidden="true">{{ result.recipe.icon }}</span><div><h2 style="margin:0">{{ result.recipe.title }}</h2><small>{{ result.recipe.cook_minutes }}분 · {{ form.cleaned_data.servings }}인분 · 일치 재료 {{ result.matched }}가지</small></div></div>
+<p style="margin-top:10px">{{ result.recipe.description }}</p>
+<details open><summary>재료와 부족한 수량</summary>
+{% for row in result.rows %}
+<div class="ingredient-row">
+<div class="row split"><strong>{{ row.ingredient.name }}</strong><span>{{ row.required|floatformat:"-2" }} {{ row.ingredient.unit }}</span></div>
+{% if row.uncertain %}<small>보유 수량 또는 단위를 확인해 주세요.</small>
+{% elif row.deficit %}<div class="row split"><small>부족 {{ row.deficit|floatformat:"-2" }} {{ row.ingredient.unit }}</small>
+{% if row.pack_count and row.pack_count <= 99 %}
+<form class="inline" method="post" action="{% url 'shop:update' row.product.pk %}">{% csrf_token %}<input type="hidden" name="quantity" value="{{ row.pack_count }}"><button class="btn alt">부족분 {{ row.pack_count }}팩 담기</button></form>
+{% elif row.product %}<a href="{% url 'shop:product' row.product.pk %}">상품 확인</a>{% endif %}</div>
+{% else %}<small>보유량 충분</small>{% endif %}
+</div>
+{% endfor %}
+</details>
+<details style="margin-top:12px"><summary>조리 순서</summary><div>{{ result.recipe.steps|linebreaks }}</div></details>
+<div class="row section"><a href="{% url 'recipes:detail' result.recipe.pk %}">레시피 상세</a>{% if result.kit %}<a class="btn alt" href="{% url 'shop:product' result.kit.pk %}">밀키트 보기</a>{% endif %}</div>
+</article>
+{% empty %}<p class="empty">조건에 맞는 레시피가 없습니다.</p>{% endfor %}
+</section>
+{% endblock %}

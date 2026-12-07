@@ -1,0 +1,6 @@
+{% extends "home/base.html" %}
+{% block content %}
+<h1>{{ recipe.title }} 후기</h1>
+<form class="card fields" method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.as_div }}
+<button class="btn">후기 등록</button> <a href="{% url 'recipes:detail' recipe.pk %}">취소</a></form>
+{% endblock %}

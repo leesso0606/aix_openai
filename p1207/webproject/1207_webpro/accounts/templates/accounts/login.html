@@ -1,0 +1,7 @@
+{% extends "home/base.html" %}
+{% block content %}
+<h1>로그인</h1>
+<form class="card fields" method="post">{% csrf_token %}{{ form.as_div }}
+<input type="hidden" name="next" value="{{ next }}"><button class="btn wide">로그인</button></form>
+<p><a href="{% url 'accounts:signup' %}">회원가입</a></p>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "home/base.html" %}
+{% block content %}
+<div class="heading"><h1>마이페이지</h1>
+<form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="btn alt">로그아웃</button></form></div>
+<div class="card"><strong>{{ user.first_name|default:user.username }} 님</strong><p class="muted">{{ user.username }}{% if user.email %} · {{ user.email }}{% endif %}</p></div>
+<section class="section"><div class="heading"><h2>내 레시피</h2><a href="{% url 'recipes:create' %}">＋ 등록</a></div>
+{% for recipe in recipes %}<a class="card tile" href="{% url 'recipes:detail' recipe.pk %}">{{ recipe.icon }} {{ recipe.title }}</a>{% empty %}<p class="empty">등록한 레시피가 없습니다.</p>{% endfor %}</section>
+<section class="section"><h2>주문 내역</h2>
+{% for order in orders %}<a class="card tile" href="{% url 'shop:order' order.pk %}">주문 #{{ order.pk }} · {{ order.ordered_at|date:"Y.m.d" }} · {{ order.total|floatformat:"0g" }}원</a>{% empty %}<p class="empty">아직 주문 내역이 없습니다.</p>{% endfor %}</section>
+{% endblock %}

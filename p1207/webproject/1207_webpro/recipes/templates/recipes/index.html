@@ -1,0 +1,11 @@
+{% extends "home/base.html" %}
+{% block content %}
+<h1>레시피</h1>
+<div class="row"><a href="{% url 'recipes:recommend' %}" class="btn">요리 추천</a><a href="{% url 'recipes:create' %}" class="btn alt">＋ 레시피 등록</a></div>
+<section class="section"><h2>찜·별 5개 레시피</h2>
+{% for recipe in saved %}<a class="card tile" href="{% url 'recipes:detail' recipe.pk %}">{{ recipe.icon }} {{ recipe.title }}</a>{% empty %}<p class="empty">{% if user.is_authenticated %}찜하거나 별 5개 후기를 남긴 레시피가 없습니다.{% else %}로그인하면 저장한 레시피를 확인할 수 있습니다.{% endif %}</p>{% endfor %}
+</section>
+<section class="section"><h2>전체 레시피</h2>
+{% for recipe in recipes %}<a class="card tile" href="{% url 'recipes:detail' recipe.pk %}"><strong>{{ recipe.icon }} {{ recipe.title }}</strong><p class="muted">{{ recipe.cook_minutes }}분 · {{ recipe.get_category_display }}</p></a>{% empty %}<p class="empty">등록된 레시피가 없습니다.</p>{% endfor %}
+</section>
+{% endblock %}

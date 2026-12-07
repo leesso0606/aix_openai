@@ -1,0 +1,74 @@
+{% extends "home/base.html" %}
+{% block title %}재료 사진 등록 · 나홀로 요리{% endblock %}
+{% block head %}
+<style>
+.scan-preview{height:168px;background:var(--sage);border:1px dashed #94aa96;border-radius:16px;display:grid;place-items:center;overflow:hidden;margin:12px 0}.scan-preview img{width:100%;height:164px;object-fit:contain;color:transparent}.upload{display:grid;gap:8px;margin:9px 0}.upload label{margin:0}
+</style>
+{% endblock %}
+{% block content %}
+<h1>재료 사진 등록</h1>
+<p class="sub">냉장고 채소칸이나 장보기 영수증을 올려 주세요.</p>
+<form class="card fields" method="post" enctype="multipart/form-data" id="scan-form">
+{% csrf_token %}
+<label for="id_source">사진 종류</label>{{ form.source }}
+{{ form.source.errors }}
+<div class="scan-preview"><span id="tip">재료나 글자가 잘 보이게 찍어 주세요.</span><img id="preview" alt="선택한 사진 미리보기" hidden></div>
+<div class="upload">
+<label for="photo-file">앨범에서 선택</label>
+<input type="file" id="photo-file" name="image" accept="image/jpeg,image/png,image/webp" required>
+<input type="file" id="camera-file" accept="image/jpeg,image/png,image/webp" capture="environment" hidden>
+<button id="camera" class="btn alt" type="button" hidden>사진 찍기</button>
+</div>
+{{ form.image.errors }}
+<p class="meta muted">JPG, PNG, WEBP · 최대 10MB. AI 분석을 위해 선택한 이미지가 OpenAI로 전송됩니다. 영수증의 개인정보는 가리고 올려 주세요.</p>
+<button class="btn wide" id="scan-submit">사진 확인 후 AI 분석하기</button>
+</form>
+<a href="{% url 'pantry:confirm' %}?mode=manual">재료 직접 입력 →</a>
+{% endblock %}
+{% block scripts %}
+<script>
+const input = document.querySelector('#photo-file');
+const preview = document.querySelector('#preview');
+const tip = document.querySelector('#tip');
+const camera = document.querySelector('#camera');
+const cameraFile = document.querySelector('#camera-file');
+const source = document.querySelector('#id_source');
+let previewUrl;
+camera.hidden = false;
+camera.addEventListener('click', () => {
+    cameraFile.click();
+});
+source.addEventListener('change', () => {
+    tip.textContent = source.value === 'receipt' ? '영수증 품목명과 수량이 보이도록 찍어 주세요.' : '재료나 글자가 잘 보이게 찍어 주세요.';
+});
+cameraFile.addEventListener('change', () => {
+    if (cameraFile.files.length) {
+        input.files = cameraFile.files;
+        input.dispatchEvent(new Event('change'));
+    }
+    cameraFile.value = '';
+});
+input.addEventListener('change', () => {
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    const file = input.files[0];
+    input.setCustomValidity(file && file.size > 10 * 1024 * 1024 ? '최대 10MB까지 올릴 수 있습니다.' : '');
+    preview.hidden = !file;
+    tip.hidden = Boolean(file);
+    if (file) {
+        previewUrl = URL.createObjectURL(file);
+        preview.src = previewUrl;
+    } else {
+        preview.removeAttribute('src');
+    }
+});
+const submit = document.querySelector('#scan-submit');
+document.querySelector('#scan-form').addEventListener('submit', () => {
+    submit.disabled = true;
+    submit.textContent = 'AI가 사진을 분석 중입니다…';
+});
+window.addEventListener('pageshow', () => {
+    submit.disabled = false;
+    submit.textContent = '사진 확인 후 AI 분석하기';
+});
+</script>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "home/base.html" %}
+{% block head %}
+<style>
+.item-fields{display:grid;grid-template-columns:repeat(2, minmax(0,1fr));gap:7px}.item-fields .full{grid-column:1/-1}.check{display:flex;gap:6px;align-items:center;margin:10px 0 0}
+</style>
+{% endblock %}
+{% block content %}
+<h1>재료 확인</h1>
+<p class="sub">{% if source == 'receipt' %}영수증에서 읽은 품목과 수량을 확인해 주세요.{% elif source == 'photo' %}사진에서 찾은 재료를 확인해 주세요.{% else %}가지고 있는 재료를 입력해 주세요.{% endif %} 수량을 모르면 비워둘 수 있습니다.</p>
+{% if unreadable %}<p class="notice">확인하기 어려운 항목 · {{ unreadable|join:", " }}</p>{% endif %}
+<form method="post" id="items-form">
+{% csrf_token %}{{ formset.management_form }}{{ formset.non_form_errors }}
+<div id="item-list">
+{% for form in formset %}
+<div class="card">{{ form.id }}{{ form.non_field_errors }}
+<div class="item-fields">
+<div class="full">{{ form.name.as_field_group }}</div><div>{{ form.quantity.as_field_group }}</div><div>{{ form.unit.as_field_group }}</div><div class="full">{{ form.expiry_date.as_field_group }}</div>
+</div><label class="check">{{ form.DELETE }} 목록에서 제외</label>
+</div>
+{% endfor %}
+</div>
+<template id="blank-item">
+<div class="card">{{ formset.empty_form.id }}
+<div class="item-fields"><div class="full">{{ formset.empty_form.name.as_field_group }}</div><div>{{ formset.empty_form.quantity.as_field_group }}</div><div>{{ formset.empty_form.unit.as_field_group }}</div><div class="full">{{ formset.empty_form.expiry_date.as_field_group }}</div></div>
+<label class="check">{{ formset.empty_form.DELETE }} 목록에서 제외</label></div>
+</template>
+<div class="row section"><button class="btn alt" id="add" type="button" hidden>＋ 재료 추가</button><a href="{% url 'pantry:scan' %}">사진 바꾸기</a></div>
+<div class="row section"><button class="btn" name="action" value="recommend">요리 추천으로</button>{% if user.is_authenticated %}<button class="btn alt" name="action" value="save">냉장고에 저장</button>{% else %}<a href="{% url 'accounts:login' %}?next={% url 'pantry:confirm' %}">로그인 후 냉장고에 저장</a>{% endif %}</div>
+</form>
+{% endblock %}
+{% block scripts %}
+<script>
+const add = document.querySelector('#add');
+const total = document.querySelector('#id_form-TOTAL_FORMS');
+const blank = document.querySelector('#blank-item');
+add.hidden = false;
+add.disabled = Number(total.value) >= 30;
+add.addEventListener('click', () => {
+    document.querySelector('#item-list').insertAdjacentHTML('beforeend', blank.innerHTML.replaceAll('__prefix__', total.value));
+    total.value = Number(total.value) + 1;
+    add.disabled = Number(total.value) >= 30;
+});
+</script>
+{% endblock %}

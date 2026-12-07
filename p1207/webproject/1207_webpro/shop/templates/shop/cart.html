@@ -1,0 +1,26 @@
+{% extends "home/base.html" %}
+{% block head %}
+<style>
+.basket-quantity{width:72px}.basket-row{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+</style>
+{% endblock %}
+{% block content %}
+<h1>장바구니</h1>
+{% if rows %}
+{% regroup rows by product.get_category_display as groups %}
+{% for group in groups %}
+<section class="card"><h2>{{ group.grouper }}</h2>
+{% for row in group.list %}
+<div class="basket-row">
+<div class="row split"><strong>{{ row.product.name }}</strong><span>{{ row.subtotal|floatformat:"0g" }}원</span></div>
+<form class="row" action="{% url 'shop:update' row.product.pk %}" method="post">
+{% csrf_token %}<div class="basket-quantity"><label for="qty-{{ row.product.pk }}">수량</label><input id="qty-{{ row.product.pk }}" name="quantity" type="number" min="1" max="99" value="{{ row.quantity }}" required></div>
+<button class="btn alt" name="action" value="set">변경</button><button class="btn alt" name="action" value="remove" formnovalidate>삭제</button></form>
+</div>
+{% endfor %}</section>
+{% endfor %}
+<div class="row split section"><strong>합계</strong><strong>{{ total|floatformat:"0g" }}원</strong></div>
+<a class="btn wide" href="{% url 'shop:checkout' %}">주문하기</a>
+{% else %}<p class="empty">담은 상품이 없습니다.</p>{% endif %}
+<p class="section"><a href="{% url 'shop:index' %}">← 장보기 계속하기</a></p>
+{% endblock %}

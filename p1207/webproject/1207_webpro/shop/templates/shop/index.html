@@ -1,0 +1,17 @@
+{% extends "home/base.html" %}
+{% block head %}
+<style>
+.product-icon{display:grid;place-items:center;background:var(--sage);border-radius:13px;min-height:74px;font-size:2.25rem;margin-bottom:8px}.products .card{padding:11px}.products form{margin-top:7px}
+</style>
+{% endblock %}
+{% block content %}
+<div class="heading"><h1>장보기</h1><a href="{% url 'shop:cart' %}">장바구니 →</a></div>
+<p class="sub">부족한 식재료와 한 끼 밀키트를 골라보세요.</p>
+<div class="row"><a class="btn {% if category != 'ingredient' %}alt{% endif %}" href="?category=ingredient">식재료</a><a class="btn {% if category != 'kit' %}alt{% endif %}" href="?category=kit">밀키트</a></div>
+<div class="section grid products">
+{% for product in products %}
+<article class="card"><a class="tile" href="{% url 'shop:product' product.pk %}"><span class="product-icon" aria-hidden="true">{{ product.icon }}</span><strong>{{ product.name }}</strong></a><p>{{ product.price|floatformat:"0g" }}원</p>
+<form method="post" action="{% url 'shop:update' product.pk %}">{% csrf_token %}<button class="btn alt wide" aria-label="{{ product.name }} 담기">담기</button></form></article>
+{% empty %}<p class="empty">등록된 상품이 없습니다.</p>{% endfor %}
+</div>
+{% endblock %}

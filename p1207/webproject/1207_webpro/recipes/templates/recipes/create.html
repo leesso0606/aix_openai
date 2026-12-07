@@ -1,0 +1,27 @@
+{% extends "home/base.html" %}
+{% block content %}
+<h1>나만의 레시피 등록</h1>
+<form method="post">
+{% csrf_token %}
+<div class="card fields">{{ form.as_div }}</div>
+<h2 class="section">재료와 양</h2>
+{{ ingredients.management_form }}{{ ingredients.non_form_errors }}
+<div id="ingredient-list">{% for f in ingredients %}<div class="card fields">{{ f.as_div }}</div>{% endfor %}</div>
+<template id="new-ingredient"><div class="card fields">{{ ingredients.empty_form.as_div }}</div></template>
+<div class="row section"><button type="button" class="btn alt" id="add-ingredient" hidden>＋ 재료 추가</button><button class="btn">레시피 저장</button></div>
+</form>
+{% endblock %}
+{% block scripts %}
+<script>
+const addIngredient = document.querySelector('#add-ingredient');
+const count = document.querySelector('#id_ingredients-TOTAL_FORMS');
+addIngredient.hidden = false;
+addIngredient.disabled = Number(count.value) >= 20;
+addIngredient.addEventListener('click', () => {
+    const template = document.querySelector('#new-ingredient');
+    document.querySelector('#ingredient-list').insertAdjacentHTML('beforeend', template.innerHTML.replaceAll('__prefix__', count.value));
+    count.value = Number(count.value) + 1;
+    addIngredient.disabled = Number(count.value) >= 20;
+});
+</script>
+{% endblock %}

@@ -1,0 +1,5 @@
+{% extends "home/base.html" %}
+{% block content %}
+<h1>{{ item.name }} 수정</h1>
+<form method="post" class="card fields">{% csrf_token %}{{ form.as_div }}<button class="btn">저장</button> <a href="{% url 'pantry:index' %}">취소</a></form>
+{% endblock %}

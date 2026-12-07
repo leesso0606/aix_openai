@@ -1,0 +1,13 @@
+{% extends "home/base.html" %}
+{% block content %}
+<h1>{{ recipe.icon }} {{ recipe.title }}</h1>
+<p class="sub">{{ recipe.description }}</p>
+<div class="row"><span class="chip">{{ recipe.servings }}인분</span><span class="chip">{{ recipe.cook_minutes }}분</span><span class="chip">{{ recipe.get_category_display }}</span>
+{% if user.is_authenticated %}<form method="post" class="inline" action="{% url 'recipes:bookmark' recipe.pk %}">{% csrf_token %}<button class="btn alt" name="action" value="{% if bookmarked %}remove{% else %}add{% endif %}">{% if bookmarked %}♥ 찜 해제{% else %}♡ 찜하기{% endif %}</button></form>{% else %}<a href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}">로그인 후 찜하기</a>{% endif %}</div>
+{% if kit %}<p class="section"><a href="{% url 'shop:product' kit.pk %}">관련 밀키트 보기 →</a></p>{% endif %}
+<section class="section card"><h2>재료</h2><ul>{% for ingredient in recipe.ingredients.all %}<li>{{ ingredient.name }} · {{ ingredient.quantity|floatformat:"-2" }} {{ ingredient.unit }}</li>{% endfor %}</ul></section>
+<section class="section card"><h2>만드는 순서</h2><ol>{% for step in steps %}{% if step %}<li>{{ step }}</li>{% endif %}{% endfor %}</ol></section>
+<section class="section"><div class="heading"><h2>레시피 후기</h2><a href="{% url 'reviews:create' recipe.pk %}">후기 쓰기</a></div>
+{% for review in recipe.reviews.all %}<a class="card tile" href="{% url 'reviews:detail' review.pk %}"><span class="star">{{ review.stars }}</span><p>{{ review.content|truncatechars:100 }}</p></a>{% empty %}<p class="empty">등록된 후기가 없습니다.</p>{% endfor %}
+</section>
+{% endblock %}
