@@ -1,0 +1,44 @@
+{% extends "base.html" %}{% load nahollo %}
+{% block title %}메뉴추천 AI · 나홀로요리{% endblock %}
+{% block body %}
+<main class="wrap"><p class="crumb">홈 › 메뉴추천 AI</p>
+<div class="ph"><h1>메뉴추천 AI</h1><p>가진 재료를 넣으면 만들 수 있는 요리부터 보여줘요</p></div>
+
+<form class="box" method="get" aria-label="재료 입력">
+{% for i in chip_ids %}<input type="hidden" name="ing" value="{{ i }}">{% endfor %}
+<input type="hidden" name="main" value="{{ main }}"><input type="hidden" name="dish" value="{{ dish }}"><input type="hidden" name="cui" value="{{ cui }}"><input type="hidden" name="serv" value="{{ serv }}">{% if tag %}<input type="hidden" name="tag" value="{{ tag }}">{% endif %}
+<div class="rowb"><label for="chipIn" style="font-weight:900">가진 재료</label><button class="btn sm" name="load_fridge" value="1">나의 냉장고 불러오기</button></div>
+<div class="chips">{% for c in chips %}<span class="chip">{{ c.name }}<a href="{% qs_without 'ing' c.id %}" aria-label="{{ c.name }} 빼기">×</a></span>{% endfor %}
+<span class="chipf"><input id="chipIn" name="add" list="ingList" type="text" placeholder="재료 입력 후 Enter (쉼표로 여러 개)" autocomplete="off"></span>
+<datalist id="ingList">{% for i in all_ings %}<option value="{{ i.name }}">{% endfor %}</datalist></div>
+{% if error %}<p class="err">{{ error }}</p>{% endif %}
+</form>
+
+<section class="filters" aria-label="조건 선택">
+<div class="fl"><div class="fk">주재료</div><div class="fv">{% for v in main_types %}<a class="opt {% if main == v %}on{% endif %}" href="{% qs main=v %}" aria-current="{% if main == v %}true{% else %}false{% endif %}">{{ v }}</a>{% endfor %}</div></div>
+<div class="fl"><div class="fk">요리 종류</div><div class="fv">{% for v in dish_types %}<a class="opt {% if dish == v %}on{% endif %}" href="{% qs dish=v %}">{{ v }}</a>{% endfor %}</div></div>
+<div class="fl"><div class="fk">나라별</div><div class="fv">{% for v in cuisines %}<a class="opt {% if cui == v %}on{% endif %}" href="{% qs cui=v %}">{{ v }}</a>{% endfor %}</div></div>
+<div class="fl"><div class="fk">인분</div><div class="fv">{% for v, t in servings %}<a class="opt {% if serv == v %}on{% endif %}" href="{% qs serv=v %}">{{ t }}</a>{% endfor %}</div></div>
+</section>
+
+<div class="tags"><b class="meta">상황별</b><a class="tag hot" href="{% url 'planner:planner' %}?tab=leftover&serv={{ serv }}&make=1&{% ing_params chip_ids %}">#남은재료이용하기</a>
+{% for t in tags %}<a class="tag {% if tag == t %}on{% endif %}" href="{% if tag == t %}{% qs tag=None run=1 %}{% else %}{% qs tag=t run=1 %}{% endif %}">{{ t }}</a>{% endfor %}</div>
+
+<div class="cta"><a class="btn lg" href="{% url 'recipe:recommend' %}">초기화</a><a class="btn p lg" style="padding:0 48px" href="{% qs run=1 %}&save=1#res-h">AI 추천받기</a></div>
+
+{% if results is not None %}
+<section class="sec" aria-labelledby="res-h"><div class="rh"><h2 id="res-h">추천 요리 <span>{{ count }}</span></h2>
+<div class="sorts"><a class="{% if sort == 'match' %}on{% endif %}" href="{% qs sort='match' %}">재료 일치순</a><a class="{% if sort == 'time' %}on{% endif %}" href="{% qs sort='time' %}">조리시간순</a><a class="{% if sort == 'pop' %}on{% endif %}" href="{% qs sort='pop' %}">인기순</a></div></div>
+{% for o in results %}
+<article class="res">{% recipe_thumb o.recipe %}<div class="rb"><a href="{% url 'recipe:detail' o.recipe.id %}?serv={{ serv }}&{% ing_params chip_ids %}"><strong>{{ o.recipe.name }}</strong></a> {% if o.recipe.is_vegan %}<span class="vg">비건</span>{% endif %}
+<span class="meta">{{ o.recipe.main_type }} · {{ o.recipe.dish_type }} · {{ o.recipe.cuisine }} · {{ o.recipe.cook_time }}분 · {{ serv_label }}</span>
+{% if chip_ids %}<div class="bar"><span><i style="width:{{ o.rate }}%"></i></span><b>재료 일치 {{ o.rate }}%</b></div>{% endif %}
+<span class="lack">{% if o.miss %}부족한 재료 <b>{% for m in o.miss %}{{ m.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</b>{% else %}<em>부족한 재료 없음</em>{% endif %}</span>
+<p class="ai"><b>AI 한마디</b> {{ o.note }}</p></div>
+<div class="ra"><a class="btn p" href="{% url 'recipe:detail' o.recipe.id %}?serv={{ serv }}&{% ing_params chip_ids %}">레시피 보기</a>
+{% if o.miss %}<form method="post" action="{% url 'recipe:add_missing' o.recipe.id %}">{% csrf_token %}<input type="hidden" name="serv" value="{{ serv }}">{% for i in chip_ids %}<input type="hidden" name="ing" value="{{ i }}">{% endfor %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="btn full">부족 재료 담기</button></form>{% endif %}</div></article>
+{% empty %}<div class="empty">조건에 맞는 요리가 없어요. 조건을 줄이거나 재료를 더 넣어 보세요.</div>{% endfor %}
+<p class="note">AI 한마디는 규칙 기반 설명이에요 (recipe/services.py의 ai_note). OpenAI API를 연결하면 이 함수만 바꾸면 돼요. {% if user.is_authenticated %}AI 추천받기를 누르면 상위 3개가 '추천받은 요리'에 저장돼요.{% else %}로그인하면 추천 기록이 저장돼요.{% endif %}</p></section>
+{% endif %}
+</main>
+{% endblock %}

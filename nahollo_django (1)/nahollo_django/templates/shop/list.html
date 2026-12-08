@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% load nahollo %}
+{% block title %}1인분 장보기 · 나홀로요리{% endblock %}
+{% block body %}
+<main class="wrap"><p class="crumb">홈 › 1인분 장보기</p><div class="ph"><h1>1인분 장보기</h1><p>대파 한 단 대신, 딱 한 번 먹을 만큼</p></div>
+<nav class="stype" aria-label="상품 종류"><a class="{% if kind == 'ing' %}on{% endif %}" href="?type=ing">식재료</a><a class="{% if kind == 'kit' %}on{% endif %}" href="?type=kit">밀키트</a></nav>
+{% if kind == 'kit' %}<p class="kitnote">레시피 하나에 필요한 재료를 손질해서 레시피 카드와 함께 담았어요. 소금 · 설탕 같은 기본 양념은 빠져 있어요.</p>
+{% else %}<nav class="tabs" aria-label="종류별">{% for c in cats %}<a class="{% if cat == c %}on{% endif %}" href="{% qs cat=c %}">{{ c }}</a>{% endfor %}</nav>{% endif %}
+<div class="shopbar"><b style="font-size:14px">인분</b><div class="seg">{% for s in servs %}<a class="{% if serv == s %}on{% endif %}" href="{% qs serv=s %}">{{ s }}</a>{% endfor %}</div>
+<a class="ck" href="{% if vegan %}{% qs vegan=None %}{% else %}{% qs vegan=1 %}{% endif %}"><input type="checkbox" tabindex="-1" {% if vegan %}checked{% endif %} onclick="return false"> 비건 상품만</a>
+<form class="sq" method="get"><input type="hidden" name="type" value="{{ kind }}"><input type="hidden" name="cat" value="{{ cat }}"><input type="hidden" name="serv" value="{{ serv }}">{% if vegan %}<input type="hidden" name="vegan" value="1">{% endif %}<label for="sq" class="sr">상품 검색</label><input id="sq" name="q" type="search" placeholder="상품 이름" value="{{ q }}"><button class="btn sm d">검색</button></form>
+<span class="meta">총 <b style="color:var(--ink)">{{ products|length }}</b>개</span>
+<div class="sorts"><a class="{% if sort == 'rec' %}on{% endif %}" href="{% qs sort='rec' %}">추천순</a><a class="{% if sort == 'low' %}on{% endif %}" href="{% qs sort='low' %}">낮은 가격순</a><a class="{% if sort == 'high' %}on{% endif %}" href="{% qs sort='high' %}">높은 가격순</a></div></div>
+{% if products %}<div class="g4 shopg">{% for p in products %}{% include "shop/_card.html" %}{% endfor %}</div>{% else %}<div class="empty">조건에 맞는 상품이 없어요.</div>{% endif %}
+<div class="minicart"><b>장바구니 {{ cart_count }}개</b><b class="mt"></b><a class="btn p" href="{% url 'shop:cart' %}">장바구니 가기</a></div>
+</main>
+{% endblock %}

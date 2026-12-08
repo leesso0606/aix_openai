@@ -1,0 +1,4721 @@
+{
+ "ingredients": [
+  {
+   "id": 1,
+   "name": "양파",
+   "category": "채소",
+   "is_vegan": true,
+   "is_pantry": false,
+   "storage_method": "실온 (서늘한 곳)",
+   "storage_period": "약 2~4주",
+   "storage_tip": "감자와 따로, 통풍되는 곳에"
+  },
+  {
+   "id": 2,
+   "name": "대파",
+   "category": "채소",
+   "is_vegan": true,
+   "is_pantry": false,
+   "storage_method": "냉장 / 냉동",
+   "storage_period": "냉장 1~2주 · 냉동 1~2개월",
+   "storage_tip": "썰어서 얼리면 바로 쓰기 편해요"
+  },
+  {
+   "id": 3,
+   "name": "애호박",
+   "category": "채소",
+   "is_vegan": true,
+   "is_pantry": false,
+   "storage_method": "냉장",
+   "storage_period": "약 1주",
+   "storage_tip": "자른 면은 랩으로 감싸기"
+  },
+  {
+   "id": 4,
+   "name": "감자",
+   "category": "채소",
+   "is_vegan": true,
+   "is_pantry": false,
+   "storage_method": "실온 (서늘한 곳)",
+   "storage_period": "약 2~3주",
+   "storage_tip": "빛을 피하고 사과와 같이 두면 싹이 덜 나요"
+  },
+  {
+   "id": 5,
+   "name": "당근",
+   "category": "채소",
+   "is_vegan": true,
+   "is_pantry": false,
+   "storage_method": "냉장",
+   "storage_period": "약 2~3주",
+   "storage_tip": "물기를 닦고 키친타월로 감싸기"
+  },
+  {
+   "id": 6,
+   "name": "양배추",
+   "category": "채소",
+   "is_vegan": true,
+   "is_pantry": false,
+   "storage_method": "냉장",
+   "storage_period": "약 1~2주",
+   "storage_tip": "심을 도려내고 젖은 키친타월을 넣기"
+  },
+  {
+   "id": 7,
+   "name": "버섯",
+   "category": "채소",
+   "is_vegan": true,
+   "is_pantry": false,
+   "storage_method": "냉장",
+   "storage_period": "약 3~5일",
+   "storage_tip": "씻지 말고 키친타월에 싸서 보관"
+  },
+  {
+   "id": 8,
+   "name": "청경채",
+   "category": "채소",
+   "is_vegan": true,
+   "is_pantry": false,
+   "storage_method": "냉장",
+   "storage_period": "약 3~5일",
+   "storage_tip": "뿌리 쪽을 젖은 키친타월로 감싸기"
+  },
+  {
+   "id": 9,
+   "name": "시금치",
+   "category": "채소",
+   "is_vegan": true,
+   "is_pantry": false,
+   "storage_method": "냉장",
+   "storage_period": "약 2~3일",
+   "storage_tip": "데쳐서 냉동하면 오래가요"
+  },
+  {
+   "id": 10,
+   "name": "마늘",
+   "category": "채소",
+   "is_vegan": true,
+   "is_pantry": false,
+   "storage_method": "냉장 / 냉동",
+   "storage_period": "냉장 2~4주 · 다진 마늘 냉동 1~2개월",
+   "storage_tip": "다져서 얼음틀에 소분 냉동"
+  },
+  {
+   "id": 11,
+   "name": "청양고추",
+   "category": "채소",
+   "is_vegan": true,
+   "is_pantry": false,
+   "storage_method": "냉장",
+   "storage_period": "약 1~2주",
+   "storage_tip": "꼭지를 떼고 밀폐"
+  },
+  {
+   "id": 12,
+   "name": "파프리카",
+   "category": "채소",
+   "is_vegan": true,
+   "is_pantry": false,
+   "storage_method": "냉장",
+   "storage_period": "약 1~2주",
+   "storage_tip": "씨를 빼면 빨리 무르니 통째로"
+  },
+  {
+   "id": 13,
+   "name": "브로콜리",
+   "category": "채소",
+   "is_vegan": true,
+   "is_pantry": false,
+   "storage_method": "냉장",
+   "storage_period": "약 3~5일",
+   "storage_tip": "송이로 잘라 데친 뒤 냉동 가능"
+  },
+  {
+   "id": 14,
+   "name": "콩나물",
+   "category": "채소",
+   "is_vegan": true,
+   "is_pantry": false,
+   "storage_method": "냉장",
+   "storage_period": "약 2~3일",
+   "storage_tip": "물에 잠기게 담아 두기"
+  },
+  {
+   "id": 15,
+   "name": "깻잎",
+   "category": "채소",
+   "is_vegan": true,
+   "is_pantry": false,
+   "storage_method": "냉장",
+   "storage_period": "약 3~5일",
+   "storage_tip": "줄기 쪽에 젖은 키친타월"
+  },
+  {
+   "id": 16,
+   "name": "셀러리",
+   "category": "채소",
+   "is_vegan": true,
+   "is_pantry": false,
+   "storage_method": "냉장",
+   "storage_period": "약 1~2주",
+   "storage_tip": "잎을 떼고 랩으로 감싸기"
+  },
+  {
+   "id": 17,
+   "name": "무",
+   "category": "채소",
+   "is_vegan": true,
+   "is_pantry": false,
+   "storage_method": "냉장",
+   "storage_period": "약 1~2주",
+   "storage_tip": "자른 면을 랩으로 감싸기"
+  },
+  {
+   "id": 18,
+   "name": "토마토",
+   "category": "채소",
+   "is_vegan": true,
+   "is_pantry": false,
+   "storage_method": "실온 후 냉장",
+   "storage_period": "익은 뒤 냉장 약 1주",
+   "storage_tip": "꼭지가 아래로 가게"
+  },
+  {
+   "id": 19,
+   "name": "오이",
+   "category": "채소",
+   "is_vegan": true,
+   "is_pantry": false,
+   "storage_method": "냉장",
+   "storage_period": "약 4~7일",
+   "storage_tip": "하나씩 키친타월로 감싸 세워 두기"
+  },
+  {
+   "id": 20,
+   "name": "방울토마토",
+   "category": "과일",
+   "is_vegan": true,
+   "is_pantry": false,
+   "storage_method": "냉장",
+   "storage_period": "약 1주",
+   "storage_tip": "꼭지를 떼고 보관"
+  },
+  {
+   "id": 21,
+   "name": "레몬",
+   "category": "과일",
+   "is_vegan": true,
+   "is_pantry": false,
+   "storage_method": "냉장",
+   "storage_period": "약 2~3주",
+   "storage_tip": "랩으로 감싸 냉장"
+  },
+  {
+   "id": 22,
+   "name": "사과",
+   "category": "과일",
+   "is_vegan": true,
+   "is_pantry": false,
+   "storage_method": "냉장",
+   "storage_period": "약 3~4주",
+   "storage_tip": "다른 과일과 따로"
+  },
+  {
+   "id": 23,
+   "name": "바나나",
+   "category": "과일",
+   "is_vegan": true,
+   "is_pantry": false,
+   "storage_method": "실온",
+   "storage_period": "약 3~5일",
+   "storage_tip": "꼭지를 랩으로 감싸기"
+  },
+  {
+   "id": 24,
+   "name": "아보카도",
+   "category": "과일",
+   "is_vegan": true,
+   "is_pantry": false,
+   "storage_method": "실온 후 냉장",
+   "storage_period": "익은 뒤 냉장 약 2~3일",
+   "storage_tip": "자른 면에 레몬즙"
+  },
+  {
+   "id": 25,
+   "name": "돼지고기",
+   "category": "정육",
+   "is_vegan": false,
+   "is_pantry": false,
+   "storage_method": "냉장 / 냉동",
+   "storage_period": "냉장 1~2일 · 냉동 2~3개월",
+   "storage_tip": "1회분씩 나눠 얼리기"
+  },
+  {
+   "id": 26,
+   "name": "삼겹살",
+   "category": "정육",
+   "is_vegan": false,
+   "is_pantry": false,
+   "storage_method": "냉장 / 냉동",
+   "storage_period": "냉장 1~2일 · 냉동 2~3개월",
+   "storage_tip": "1회분씩 랩에 싸서 냉동"
+  },
+  {
+   "id": 27,
+   "name": "소고기",
+   "category": "정육",
+   "is_vegan": false,
+   "is_pantry": false,
+   "storage_method": "냉장 / 냉동",
+   "storage_period": "냉장 1~2일 · 냉동 약 3개월",
+   "storage_tip": "공기를 빼고 밀봉"
+  },
+  {
+   "id": 28,
+   "name": "닭가슴살",
+   "category": "정육",
+   "is_vegan": false,
+   "is_pantry": false,
+   "storage_method": "냉장 / 냉동",
+   "storage_period": "냉장 1~2일 · 냉동 약 3개월",
+   "storage_tip": "한 덩이씩 냉동"
+  },
+  {
+   "id": 29,
+   "name": "닭다리살",
+   "category": "정육",
+   "is_vegan": false,
+   "is_pantry": false,
+   "storage_method": "냉장 / 냉동",
+   "storage_period": "냉장 1~2일 · 냉동 약 3개월",
+   "storage_tip": "양념해서 냉동해도 좋아요"
+  },
+  {
+   "id": 30,
+   "name": "베이컨",
+   "category": "정육",
+   "is_vegan": false,
+   "is_pantry": false,
+   "storage_method": "냉장",
+   "storage_period": "개봉 후 약 5~7일",
+   "storage_tip": "한 장씩 접어 냉동 가능"
+  },
+  {
+   "id": 31,
+   "name": "냉동 새우",
+   "category": "수산",
+   "is_vegan": false,
+   "is_pantry": false,
+   "storage_method": "냉동",
+   "storage_period": "약 3개월",
+   "storage_tip": "녹인 건 다시 얼리지 않기"
+  },
+  {
+   "id": 32,
+   "name": "오징어",
+   "category": "수산",
+   "is_vegan": false,
+   "is_pantry": false,
+   "storage_method": "냉장 / 냉동",
+   "storage_period": "냉장 1~2일 · 냉동 2~3개월",
+   "storage_tip": "손질 후 1회분씩 냉동"
+  },
+  {
+   "id": 33,
+   "name": "연어",
+   "category": "수산",
+   "is_vegan": false,
+   "is_pantry": false,
+   "storage_method": "냉장",
+   "storage_period": "약 1~2일",
+   "storage_tip": "키친타월로 물기를 빼서 밀봉"
+  },
+  {
+   "id": 34,
+   "name": "바지락",
+   "category": "수산",
+   "is_vegan": false,
+   "is_pantry": false,
+   "storage_method": "냉장",
+   "storage_period": "약 1~2일",
+   "storage_tip": "해감 후 바로 조리"
+  },
+  {
+   "id": 35,
+   "name": "계란",
+   "category": "달걀·두부",
+   "is_vegan": false,
+   "is_pantry": false,
+   "storage_method": "냉장",
+   "storage_period": "약 3~5주",
+   "storage_tip": "뾰족한 쪽이 아래로 가게"
+  },
+  {
+   "id": 36,
+   "name": "두부",
+   "category": "달걀·두부",
+   "is_vegan": true,
+   "is_pantry": false,
+   "storage_method": "냉장 (개봉 후)",
+   "storage_period": "개봉 후 약 2~3일",
+   "storage_tip": "물에 잠기게 담고 물 자주 갈기"
+  },
+  {
+   "id": 37,
+   "name": "순두부",
+   "category": "달걀·두부",
+   "is_vegan": true,
+   "is_pantry": false,
+   "storage_method": "냉장",
+   "storage_period": "개봉 후 당일~1일",
+   "storage_tip": "개봉하면 바로 쓰기"
+  },
+  {
+   "id": 38,
+   "name": "우유",
+   "category": "유제품",
+   "is_vegan": false,
+   "is_pantry": false,
+   "storage_method": "냉장 (개봉 후)",
+   "storage_period": "개봉 후 약 2~3일",
+   "storage_tip": "문 쪽보다 안쪽 칸에"
+  },
+  {
+   "id": 39,
+   "name": "버터",
+   "category": "유제품",
+   "is_vegan": false,
+   "is_pantry": false,
+   "storage_method": "냉장 / 냉동",
+   "storage_period": "냉장 1~2개월",
+   "storage_tip": "소분해서 냉동하면 오래가요"
+  },
+  {
+   "id": 40,
+   "name": "치즈",
+   "category": "유제품",
+   "is_vegan": false,
+   "is_pantry": false,
+   "storage_method": "냉장",
+   "storage_period": "개봉 후 약 1~2주",
+   "storage_tip": "한 장씩 랩에 싸기"
+  },
+  {
+   "id": 41,
+   "name": "생크림",
+   "category": "유제품",
+   "is_vegan": false,
+   "is_pantry": false,
+   "storage_method": "냉장",
+   "storage_period": "개봉 후 약 3~5일",
+   "storage_tip": "입구를 꼭 막아 세워 두기"
+  },
+  {
+   "id": 42,
+   "name": "요거트",
+   "category": "유제품",
+   "is_vegan": false,
+   "is_pantry": false,
+   "storage_method": "냉장",
+   "storage_period": "제품 표시 기한",
+   "storage_tip": "개봉 후 빨리 먹기"
+  },
+  {
+   "id": 43,
+   "name": "모짜렐라",
+   "category": "유제품",
+   "is_vegan": false,
+   "is_pantry": false,
+   "storage_method": "냉장 / 냉동",
+   "storage_period": "개봉 후 약 3~5일 · 냉동 1개월",
+   "storage_tip": "소분 냉동"
+  },
+  {
+   "id": 44,
+   "name": "두유",
+   "category": "유제품",
+   "is_vegan": true,
+   "is_pantry": false,
+   "storage_method": "실온 (개봉 후 냉장)",
+   "storage_period": "개봉 후 약 2~3일",
+   "storage_tip": "개봉 후 냉장"
+  },
+  {
+   "id": 45,
+   "name": "간장",
+   "category": "양념",
+   "is_vegan": true,
+   "is_pantry": true,
+   "storage_method": "실온 (개봉 후 냉장 권장)",
+   "storage_period": "제품 표시 기한",
+   "storage_tip": "햇빛을 피해서"
+  },
+  {
+   "id": 46,
+   "name": "소금",
+   "category": "양념",
+   "is_vegan": true,
+   "is_pantry": true,
+   "storage_method": "실온",
+   "storage_period": "오래 보관 가능",
+   "storage_tip": "습기 차지 않게 밀폐"
+  },
+  {
+   "id": 47,
+   "name": "설탕",
+   "category": "양념",
+   "is_vegan": true,
+   "is_pantry": true,
+   "storage_method": "실온",
+   "storage_period": "오래 보관 가능",
+   "storage_tip": "습기 차지 않게 밀폐"
+  },
+  {
+   "id": 48,
+   "name": "식용유",
+   "category": "양념",
+   "is_vegan": true,
+   "is_pantry": true,
+   "storage_method": "실온",
+   "storage_period": "개봉 후 약 1~2개월",
+   "storage_tip": "햇빛 피해 서늘한 곳"
+  },
+  {
+   "id": 49,
+   "name": "참기름",
+   "category": "양념",
+   "is_vegan": true,
+   "is_pantry": true,
+   "storage_method": "실온",
+   "storage_period": "개봉 후 약 2~3개월",
+   "storage_tip": "뚜껑 꼭 닫기"
+  },
+  {
+   "id": 50,
+   "name": "후추",
+   "category": "양념",
+   "is_vegan": true,
+   "is_pantry": true,
+   "storage_method": "실온",
+   "storage_period": "오래 보관 가능",
+   "storage_tip": "밀폐"
+  },
+  {
+   "id": 51,
+   "name": "고추장",
+   "category": "양념",
+   "is_vegan": true,
+   "is_pantry": false,
+   "storage_method": "냉장",
+   "storage_period": "개봉 후 냉장",
+   "storage_tip": "표면을 평평하게 눌러 두기"
+  },
+  {
+   "id": 52,
+   "name": "된장",
+   "category": "양념",
+   "is_vegan": true,
+   "is_pantry": false,
+   "storage_method": "냉장",
+   "storage_period": "개봉 후 냉장",
+   "storage_tip": "표면을 평평하게 눌러 두기"
+  },
+  {
+   "id": 53,
+   "name": "고춧가루",
+   "category": "양념",
+   "is_vegan": true,
+   "is_pantry": false,
+   "storage_method": "냉동",
+   "storage_period": "냉동하면 색이 오래가요",
+   "storage_tip": "소분 밀봉 냉동"
+  },
+  {
+   "id": 54,
+   "name": "굴소스",
+   "category": "양념",
+   "is_vegan": false,
+   "is_pantry": false,
+   "storage_method": "냉장 (개봉 후)",
+   "storage_period": "개봉 후 냉장",
+   "storage_tip": "입구를 닦아 두기"
+  },
+  {
+   "id": 55,
+   "name": "들깨가루",
+   "category": "양념",
+   "is_vegan": true,
+   "is_pantry": false,
+   "storage_method": "냉동",
+   "storage_period": "냉동 보관 권장",
+   "storage_tip": "공기를 빼고 밀봉"
+  },
+  {
+   "id": 56,
+   "name": "올리브유",
+   "category": "양념",
+   "is_vegan": true,
+   "is_pantry": false,
+   "storage_method": "실온",
+   "storage_period": "개봉 후 약 2~3개월",
+   "storage_tip": "햇빛 피하기"
+  },
+  {
+   "id": 57,
+   "name": "부침가루",
+   "category": "양념",
+   "is_vegan": true,
+   "is_pantry": false,
+   "storage_method": "실온",
+   "storage_period": "개봉 후 밀봉",
+   "storage_tip": "벌레가 생기지 않게 밀폐"
+  },
+  {
+   "id": 58,
+   "name": "카레가루",
+   "category": "양념",
+   "is_vegan": false,
+   "is_pantry": false,
+   "storage_method": "실온",
+   "storage_period": "개봉 후 밀봉",
+   "storage_tip": "습기 차지 않게"
+  },
+  {
+   "id": 59,
+   "name": "케첩",
+   "category": "양념",
+   "is_vegan": true,
+   "is_pantry": false,
+   "storage_method": "냉장 (개봉 후)",
+   "storage_period": "개봉 후 냉장",
+   "storage_tip": "입구 닦기"
+  },
+  {
+   "id": 60,
+   "name": "마요네즈",
+   "category": "양념",
+   "is_vegan": false,
+   "is_pantry": false,
+   "storage_method": "냉장 (개봉 후)",
+   "storage_period": "개봉 후 냉장",
+   "storage_tip": "입구 닦기"
+  },
+  {
+   "id": 61,
+   "name": "즉석밥",
+   "category": "가공식품",
+   "is_vegan": true,
+   "is_pantry": false,
+   "storage_method": "실온",
+   "storage_period": "제품 표시 기한",
+   "storage_tip": ""
+  },
+  {
+   "id": 62,
+   "name": "파스타면",
+   "category": "가공식품",
+   "is_vegan": true,
+   "is_pantry": false,
+   "storage_method": "실온",
+   "storage_period": "개봉 후 밀봉",
+   "storage_tip": ""
+  },
+  {
+   "id": 63,
+   "name": "라면",
+   "category": "가공식품",
+   "is_vegan": false,
+   "is_pantry": false,
+   "storage_method": "실온",
+   "storage_period": "제품 표시 기한",
+   "storage_tip": ""
+  },
+  {
+   "id": 64,
+   "name": "우동면",
+   "category": "가공식품",
+   "is_vegan": true,
+   "is_pantry": false,
+   "storage_method": "냉장",
+   "storage_period": "제품 표시 기한",
+   "storage_tip": ""
+  },
+  {
+   "id": 65,
+   "name": "김치",
+   "category": "가공식품",
+   "is_vegan": false,
+   "is_pantry": false,
+   "storage_method": "냉장",
+   "storage_period": "익는 정도에 따라 다름",
+   "storage_tip": "공기 닿지 않게 꾹 눌러 두기"
+  },
+  {
+   "id": 66,
+   "name": "스팸",
+   "category": "가공식품",
+   "is_vegan": false,
+   "is_pantry": false,
+   "storage_method": "실온 (개봉 후 냉장)",
+   "storage_period": "개봉 후 약 2~3일",
+   "storage_tip": "남으면 밀폐 냉장"
+  },
+  {
+   "id": 67,
+   "name": "참치캔",
+   "category": "가공식품",
+   "is_vegan": false,
+   "is_pantry": false,
+   "storage_method": "실온 (개봉 후 냉장)",
+   "storage_period": "개봉 후 약 1~2일",
+   "storage_tip": "남으면 다른 그릇에 옮겨 냉장"
+  },
+  {
+   "id": 68,
+   "name": "어묵",
+   "category": "가공식품",
+   "is_vegan": false,
+   "is_pantry": false,
+   "storage_method": "냉장",
+   "storage_period": "개봉 후 약 2~3일",
+   "storage_tip": "1회분씩 냉동 가능"
+  },
+  {
+   "id": 69,
+   "name": "또띠아",
+   "category": "가공식품",
+   "is_vegan": true,
+   "is_pantry": false,
+   "storage_method": "실온 / 냉동",
+   "storage_period": "개봉 후 냉동 권장",
+   "storage_tip": "사이사이 종이를 끼워 냉동"
+  },
+  {
+   "id": 70,
+   "name": "식빵",
+   "category": "가공식품",
+   "is_vegan": false,
+   "is_pantry": false,
+   "storage_method": "실온 / 냉동",
+   "storage_period": "실온 2~3일 · 냉동 1개월",
+   "storage_tip": "먹을 만큼 나눠 냉동"
+  }
+ ],
+ "recipes": [
+  {
+   "id": 1,
+   "name": "토마토 달걀볶음",
+   "main_type": "달걀·두부",
+   "dish_type": "볶음·구이",
+   "cuisine": "중식",
+   "cook_time": 15,
+   "difficulty": "쉬움",
+   "calorie": 320,
+   "popularity": 98,
+   "tags": [
+    "#15분요리"
+   ],
+   "description": "새콤한 토마토와 부드러운 달걀을 같이 볶는 한 그릇. 밥 위에 올리면 덮밥이 돼요.",
+   "base_serving": 1,
+   "is_vegan": false,
+   "ingredients": [
+    {
+     "ingredient_id": 35,
+     "amount": 2,
+     "unit": "개",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 18,
+     "amount": 1,
+     "unit": "개",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 2,
+     "amount": 0.33,
+     "unit": "대",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 54,
+     "amount": 1,
+     "unit": "큰술",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 46,
+     "amount": 0.3,
+     "unit": "작은술",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 47,
+     "amount": 0.5,
+     "unit": "작은술",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 48,
+     "amount": 1,
+     "unit": "큰술",
+     "is_main": false
+    }
+   ],
+   "steps": [
+    "토마토는 한입 크기로 자르고, 대파는 송송 썰어요.",
+    "달걀에 소금을 조금 넣고 풀어 반만 익혀 덜어 둬요.",
+    "같은 팬에 대파·토마토를 볶다가 굴소스와 설탕을 넣어요.",
+    "달걀을 다시 넣고 가볍게 섞으면 끝."
+   ]
+  },
+  {
+   "id": 2,
+   "name": "김치 달걀볶음밥",
+   "main_type": "달걀·두부",
+   "dish_type": "밥·덮밥",
+   "cuisine": "한식",
+   "cook_time": 10,
+   "difficulty": "쉬움",
+   "calorie": 520,
+   "popularity": 100,
+   "tags": [
+    "#15분요리",
+    "#도시락",
+    "#야식"
+   ],
+   "description": "냉장고 기본 재료로 만드는 가장 쉬운 한 끼.",
+   "base_serving": 1,
+   "is_vegan": false,
+   "ingredients": [
+    {
+     "ingredient_id": 61,
+     "amount": 1,
+     "unit": "개",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 65,
+     "amount": 0.5,
+     "unit": "컵",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 35,
+     "amount": 1,
+     "unit": "개",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 2,
+     "amount": 0.25,
+     "unit": "대",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 49,
+     "amount": 1,
+     "unit": "작은술",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 48,
+     "amount": 1,
+     "unit": "큰술",
+     "is_main": false
+    }
+   ],
+   "steps": [
+    "김치와 대파를 잘게 썰어요.",
+    "기름에 대파를 볶다가 김치를 넣고 2분 볶아요.",
+    "밥을 넣어 고루 볶고, 한쪽에 달걀을 스크램블해 섞어요.",
+    "불을 끄고 참기름을 둘러요."
+   ]
+  },
+  {
+   "id": 3,
+   "name": "들깨 버섯 파스타",
+   "main_type": "비건",
+   "dish_type": "면·파스타",
+   "cuisine": "양식",
+   "cook_time": 20,
+   "difficulty": "보통",
+   "calorie": 480,
+   "popularity": 92,
+   "tags": [
+    "#다이어트"
+   ],
+   "description": "두유와 들깨가루로 낸 고소한 크림 맛, 동물성 재료 없이 만들어요.",
+   "base_serving": 1,
+   "is_vegan": true,
+   "ingredients": [
+    {
+     "ingredient_id": 62,
+     "amount": 80,
+     "unit": "g",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 7,
+     "amount": 100,
+     "unit": "g",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 55,
+     "amount": 2,
+     "unit": "큰술",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 44,
+     "amount": 150,
+     "unit": "ml",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 10,
+     "amount": 2,
+     "unit": "쪽",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 56,
+     "amount": 1,
+     "unit": "큰술",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 46,
+     "amount": 0.5,
+     "unit": "작은술",
+     "is_main": false
+    }
+   ],
+   "steps": [
+    "파스타면을 소금물에 8분 삶아요.",
+    "올리브유에 편 썬 마늘과 버섯을 볶아요.",
+    "두유와 들깨가루를 넣고 살짝 끓여요.",
+    "면을 넣고 버무린 뒤 소금으로 간해요."
+   ]
+  },
+  {
+   "id": 4,
+   "name": "새우 애호박 덮밥",
+   "main_type": "해산물",
+   "dish_type": "밥·덮밥",
+   "cuisine": "한식",
+   "cook_time": 20,
+   "difficulty": "보통",
+   "calorie": 540,
+   "popularity": 90,
+   "tags": [
+    "#도시락"
+   ],
+   "description": "탱글한 새우와 달큰한 애호박을 굴소스로 볶아 밥에 얹어요.",
+   "base_serving": 1,
+   "is_vegan": false,
+   "ingredients": [
+    {
+     "ingredient_id": 61,
+     "amount": 1,
+     "unit": "개",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 31,
+     "amount": 100,
+     "unit": "g",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 3,
+     "amount": 0.5,
+     "unit": "개",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 1,
+     "amount": 0.25,
+     "unit": "개",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 54,
+     "amount": 1,
+     "unit": "큰술",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 48,
+     "amount": 1,
+     "unit": "큰술",
+     "is_main": false
+    }
+   ],
+   "steps": [
+    "새우는 해동하고, 애호박·양파는 깍둑 썰어요.",
+    "기름에 양파·애호박을 볶아요.",
+    "새우와 굴소스를 넣고 2분 더 볶아요.",
+    "데운 밥 위에 올려요."
+   ]
+  },
+  {
+   "id": 5,
+   "name": "애호박 달걀전",
+   "main_type": "채소",
+   "dish_type": "반찬",
+   "cuisine": "한식",
+   "cook_time": 20,
+   "difficulty": "쉬움",
+   "calorie": 250,
+   "popularity": 80,
+   "tags": [
+    "#도시락"
+   ],
+   "description": "동그랗게 썬 애호박에 달걀옷을 입혀 부친 반찬.",
+   "base_serving": 1,
+   "is_vegan": false,
+   "ingredients": [
+    {
+     "ingredient_id": 3,
+     "amount": 0.5,
+     "unit": "개",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 35,
+     "amount": 1,
+     "unit": "개",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 57,
+     "amount": 3,
+     "unit": "큰술",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 46,
+     "amount": 0.3,
+     "unit": "작은술",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 48,
+     "amount": 2,
+     "unit": "큰술",
+     "is_main": false
+    }
+   ],
+   "steps": [
+    "애호박을 0.5cm 두께로 썰어 소금을 살짝 뿌려요.",
+    "부침가루를 묻히고 달걀물을 입혀요.",
+    "기름 두른 팬에 앞뒤로 노릇하게 부쳐요."
+   ]
+  },
+  {
+   "id": 6,
+   "name": "토마토 채소 수프",
+   "main_type": "비건",
+   "dish_type": "국·찌개",
+   "cuisine": "양식",
+   "cook_time": 25,
+   "difficulty": "쉬움",
+   "calorie": 180,
+   "popularity": 78,
+   "tags": [
+    "#다이어트",
+    "#해장"
+   ],
+   "description": "남은 채소를 다 넣고 끓이는 따뜻한 수프.",
+   "base_serving": 1,
+   "is_vegan": true,
+   "ingredients": [
+    {
+     "ingredient_id": 18,
+     "amount": 2,
+     "unit": "개",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 1,
+     "amount": 0.5,
+     "unit": "개",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 5,
+     "amount": 0.33,
+     "unit": "개",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 16,
+     "amount": 0.5,
+     "unit": "대",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 6,
+     "amount": 0.125,
+     "unit": "통",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 56,
+     "amount": 1,
+     "unit": "큰술",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 46,
+     "amount": 0.5,
+     "unit": "작은술",
+     "is_main": false
+    }
+   ],
+   "steps": [
+    "채소를 모두 작게 썰어요.",
+    "올리브유에 양파·당근·셀러리를 볶아요.",
+    "토마토·양배추와 물 400ml를 넣고 15분 끓여요.",
+    "소금으로 간해요."
+   ]
+  },
+  {
+   "id": 7,
+   "name": "두부 된장찌개",
+   "main_type": "달걀·두부",
+   "dish_type": "국·찌개",
+   "cuisine": "한식",
+   "cook_time": 25,
+   "difficulty": "쉬움",
+   "calorie": 230,
+   "popularity": 95,
+   "tags": [
+    "#해장"
+   ],
+   "description": "두부와 애호박을 넣은 기본 된장찌개.",
+   "base_serving": 1,
+   "is_vegan": true,
+   "ingredients": [
+    {
+     "ingredient_id": 36,
+     "amount": 0.5,
+     "unit": "모",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 52,
+     "amount": 1.5,
+     "unit": "큰술",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 3,
+     "amount": 0.33,
+     "unit": "개",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 1,
+     "amount": 0.25,
+     "unit": "개",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 2,
+     "amount": 0.33,
+     "unit": "대",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 11,
+     "amount": 1,
+     "unit": "개",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 10,
+     "amount": 1,
+     "unit": "쪽",
+     "is_main": false
+    }
+   ],
+   "steps": [
+    "물 400ml에 된장을 풀어 끓여요.",
+    "양파·애호박·다진 마늘을 넣고 5분 끓여요.",
+    "두부·대파·청양고추를 넣고 3분 더 끓여요."
+   ]
+  },
+  {
+   "id": 8,
+   "name": "대파 달걀볶음밥",
+   "main_type": "달걀·두부",
+   "dish_type": "밥·덮밥",
+   "cuisine": "한식",
+   "cook_time": 10,
+   "difficulty": "쉬움",
+   "calorie": 500,
+   "popularity": 88,
+   "tags": [
+    "#15분요리",
+    "#야식"
+   ],
+   "description": "대파 기름 향이 핵심인 볶음밥.",
+   "base_serving": 1,
+   "is_vegan": false,
+   "ingredients": [
+    {
+     "ingredient_id": 61,
+     "amount": 1,
+     "unit": "개",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 2,
+     "amount": 1,
+     "unit": "대",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 35,
+     "amount": 2,
+     "unit": "개",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 45,
+     "amount": 1,
+     "unit": "큰술",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 48,
+     "amount": 2,
+     "unit": "큰술",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 46,
+     "amount": 0.3,
+     "unit": "작은술",
+     "is_main": false
+    }
+   ],
+   "steps": [
+    "대파를 송송 썰어 기름에 볶아 파기름을 내요.",
+    "달걀을 넣어 스크램블해요.",
+    "밥을 넣고 간장을 팬 가장자리에 둘러 볶아요."
+   ]
+  },
+  {
+   "id": 9,
+   "name": "양파 제육볶음",
+   "main_type": "고기",
+   "dish_type": "볶음·구이",
+   "cuisine": "한식",
+   "cook_time": 25,
+   "difficulty": "보통",
+   "calorie": 610,
+   "popularity": 96,
+   "tags": [
+    "#손님초대"
+   ],
+   "description": "고추장 양념에 양파를 듬뿍 넣은 제육볶음.",
+   "base_serving": 1,
+   "is_vegan": false,
+   "ingredients": [
+    {
+     "ingredient_id": 25,
+     "amount": 150,
+     "unit": "g",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 1,
+     "amount": 0.5,
+     "unit": "개",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 51,
+     "amount": 1.5,
+     "unit": "큰술",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 53,
+     "amount": 1,
+     "unit": "큰술",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 45,
+     "amount": 1,
+     "unit": "큰술",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 47,
+     "amount": 1,
+     "unit": "큰술",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 10,
+     "amount": 2,
+     "unit": "쪽",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 2,
+     "amount": 0.33,
+     "unit": "대",
+     "is_main": false
+    }
+   ],
+   "steps": [
+    "고기에 고추장·고춧가루·간장·설탕·다진 마늘을 버무려 10분 재워요.",
+    "양파·대파를 썰어요.",
+    "팬에 고기를 볶다가 양파·대파를 넣고 익혀요."
+   ]
+  },
+  {
+   "id": 10,
+   "name": "제육 덮밥",
+   "main_type": "고기",
+   "dish_type": "밥·덮밥",
+   "cuisine": "한식",
+   "cook_time": 15,
+   "difficulty": "쉬움",
+   "calorie": 680,
+   "popularity": 85,
+   "tags": [
+    "#도시락"
+   ],
+   "description": "제육볶음을 밥에 얹은 한 그릇.",
+   "base_serving": 1,
+   "is_vegan": false,
+   "ingredients": [
+    {
+     "ingredient_id": 61,
+     "amount": 1,
+     "unit": "개",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 25,
+     "amount": 150,
+     "unit": "g",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 1,
+     "amount": 0.25,
+     "unit": "개",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 51,
+     "amount": 1.5,
+     "unit": "큰술",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 45,
+     "amount": 0.5,
+     "unit": "큰술",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 47,
+     "amount": 1,
+     "unit": "큰술",
+     "is_main": false
+    }
+   ],
+   "steps": [
+    "고기에 양념을 버무려요.",
+    "양파와 함께 볶아요.",
+    "데운 밥 위에 올려요."
+   ]
+  },
+  {
+   "id": 11,
+   "name": "소고기 버섯 덮밥",
+   "main_type": "고기",
+   "dish_type": "밥·덮밥",
+   "cuisine": "일식",
+   "cook_time": 20,
+   "difficulty": "쉬움",
+   "calorie": 620,
+   "popularity": 84,
+   "tags": [
+    "#도시락"
+   ],
+   "description": "달짝지근한 간장 소스의 규동 스타일 덮밥.",
+   "base_serving": 1,
+   "is_vegan": false,
+   "ingredients": [
+    {
+     "ingredient_id": 61,
+     "amount": 1,
+     "unit": "개",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 27,
+     "amount": 120,
+     "unit": "g",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 7,
+     "amount": 80,
+     "unit": "g",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 1,
+     "amount": 0.25,
+     "unit": "개",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 45,
+     "amount": 2,
+     "unit": "큰술",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 47,
+     "amount": 1,
+     "unit": "큰술",
+     "is_main": false
+    }
+   ],
+   "steps": [
+    "양파와 버섯을 썰어요.",
+    "물 100ml·간장·설탕을 끓이다 양파·버섯을 넣어요.",
+    "소고기를 넣고 익으면 밥 위에 올려요."
+   ]
+  },
+  {
+   "id": 12,
+   "name": "닭가슴살 샐러드",
+   "main_type": "고기",
+   "dish_type": "샐러드",
+   "cuisine": "양식",
+   "cook_time": 15,
+   "difficulty": "쉬움",
+   "calorie": 310,
+   "popularity": 86,
+   "tags": [
+    "#다이어트",
+    "#15분요리"
+   ],
+   "description": "레몬 올리브유 드레싱을 뿌린 든든한 샐러드.",
+   "base_serving": 1,
+   "is_vegan": false,
+   "ingredients": [
+    {
+     "ingredient_id": 28,
+     "amount": 1,
+     "unit": "팩",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 6,
+     "amount": 0.125,
+     "unit": "통",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 20,
+     "amount": 6,
+     "unit": "개",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 19,
+     "amount": 0.5,
+     "unit": "개",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 56,
+     "amount": 1,
+     "unit": "큰술",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 21,
+     "amount": 0.25,
+     "unit": "개",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 46,
+     "amount": 0.3,
+     "unit": "작은술",
+     "is_main": false
+    }
+   ],
+   "steps": [
+    "양배추·오이를 썰고 방울토마토는 반 갈라요.",
+    "닭가슴살을 데워 찢어요.",
+    "올리브유·레몬즙·소금을 섞어 뿌려요."
+   ]
+  },
+  {
+   "id": 13,
+   "name": "닭다리살 간장구이",
+   "main_type": "고기",
+   "dish_type": "볶음·구이",
+   "cuisine": "일식",
+   "cook_time": 25,
+   "difficulty": "보통",
+   "calorie": 560,
+   "popularity": 82,
+   "tags": [
+    "#손님초대",
+    "#야식"
+   ],
+   "description": "겉은 바삭, 속은 촉촉한 데리야끼 스타일.",
+   "base_serving": 1,
+   "is_vegan": false,
+   "ingredients": [
+    {
+     "ingredient_id": 29,
+     "amount": 200,
+     "unit": "g",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 2,
+     "amount": 0.5,
+     "unit": "대",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 10,
+     "amount": 2,
+     "unit": "쪽",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 45,
+     "amount": 2,
+     "unit": "큰술",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 47,
+     "amount": 1,
+     "unit": "큰술",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 48,
+     "amount": 1,
+     "unit": "큰술",
+     "is_main": false
+    }
+   ],
+   "steps": [
+    "닭다리살 껍질 쪽부터 중불에 굽어요.",
+    "간장·설탕·다진 마늘·물 3큰술 소스를 부어 졸여요.",
+    "대파를 곁들여요."
+   ]
+  },
+  {
+   "id": 14,
+   "name": "삼겹살 김치찜",
+   "main_type": "고기",
+   "dish_type": "국·찌개",
+   "cuisine": "한식",
+   "cook_time": 40,
+   "difficulty": "보통",
+   "calorie": 720,
+   "popularity": 83,
+   "tags": [
+    "#손님초대"
+   ],
+   "description": "푹 익은 김치와 삼겹살을 뭉근히 끓인 찜.",
+   "base_serving": 1,
+   "is_vegan": false,
+   "ingredients": [
+    {
+     "ingredient_id": 26,
+     "amount": 200,
+     "unit": "g",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 65,
+     "amount": 0.5,
+     "unit": "포기",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 1,
+     "amount": 0.5,
+     "unit": "개",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 2,
+     "amount": 0.5,
+     "unit": "대",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 53,
+     "amount": 1,
+     "unit": "큰술",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 47,
+     "amount": 0.5,
+     "unit": "큰술",
+     "is_main": false
+    }
+   ],
+   "steps": [
+    "냄비에 김치를 깔고 삼겹살·양파를 올려요.",
+    "물 300ml·고춧가루·설탕을 넣고 30분 끓여요.",
+    "대파를 넣고 5분 더 끓여요."
+   ]
+  },
+  {
+   "id": 15,
+   "name": "참치 김치찌개",
+   "main_type": "해산물",
+   "dish_type": "국·찌개",
+   "cuisine": "한식",
+   "cook_time": 20,
+   "difficulty": "쉬움",
+   "calorie": 380,
+   "popularity": 91,
+   "tags": [
+    "#해장"
+   ],
+   "description": "참치캔 하나로 끝내는 김치찌개.",
+   "base_serving": 1,
+   "is_vegan": false,
+   "ingredients": [
+    {
+     "ingredient_id": 67,
+     "amount": 1,
+     "unit": "캔",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 65,
+     "amount": 1,
+     "unit": "컵",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 36,
+     "amount": 0.5,
+     "unit": "모",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 1,
+     "amount": 0.25,
+     "unit": "개",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 2,
+     "amount": 0.33,
+     "unit": "대",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 53,
+     "amount": 0.5,
+     "unit": "큰술",
+     "is_main": false
+    }
+   ],
+   "steps": [
+    "김치를 볶다가 물 400ml를 부어요.",
+    "참치·양파를 넣고 10분 끓여요.",
+    "두부·대파·고춧가루를 넣고 3분 더."
+   ]
+  },
+  {
+   "id": 16,
+   "name": "스팸 마요 덮밥",
+   "main_type": "고기",
+   "dish_type": "밥·덮밥",
+   "cuisine": "한식",
+   "cook_time": 15,
+   "difficulty": "쉬움",
+   "calorie": 690,
+   "popularity": 87,
+   "tags": [
+    "#야식",
+    "#15분요리"
+   ],
+   "description": "짭짤한 스팸에 달걀과 마요를 얹은 덮밥.",
+   "base_serving": 1,
+   "is_vegan": false,
+   "ingredients": [
+    {
+     "ingredient_id": 61,
+     "amount": 1,
+     "unit": "개",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 66,
+     "amount": 0.5,
+     "unit": "캔",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 35,
+     "amount": 1,
+     "unit": "개",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 1,
+     "amount": 0.25,
+     "unit": "개",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 60,
+     "amount": 1,
+     "unit": "큰술",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 45,
+     "amount": 1,
+     "unit": "큰술",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 47,
+     "amount": 0.5,
+     "unit": "큰술",
+     "is_main": false
+    }
+   ],
+   "steps": [
+    "스팸은 깍둑 썰어 굽고, 양파는 간장·설탕과 볶아요.",
+    "달걀은 스크램블해요.",
+    "밥 위에 모두 올리고 마요네즈를 뿌려요."
+   ]
+  },
+  {
+   "id": 17,
+   "name": "오징어 볶음",
+   "main_type": "해산물",
+   "dish_type": "볶음·구이",
+   "cuisine": "한식",
+   "cook_time": 25,
+   "difficulty": "보통",
+   "calorie": 420,
+   "popularity": 76,
+   "tags": [
+    "#손님초대",
+    "#야식"
+   ],
+   "description": "채소를 듬뿍 넣은 매콤한 오징어 볶음.",
+   "base_serving": 1,
+   "is_vegan": false,
+   "ingredients": [
+    {
+     "ingredient_id": 32,
+     "amount": 1,
+     "unit": "마리",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 1,
+     "amount": 0.5,
+     "unit": "개",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 6,
+     "amount": 0.125,
+     "unit": "통",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 5,
+     "amount": 0.25,
+     "unit": "개",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 2,
+     "amount": 0.33,
+     "unit": "대",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 51,
+     "amount": 1,
+     "unit": "큰술",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 53,
+     "amount": 1,
+     "unit": "큰술",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 47,
+     "amount": 0.5,
+     "unit": "큰술",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 10,
+     "amount": 2,
+     "unit": "쪽",
+     "is_main": false
+    }
+   ],
+   "steps": [
+    "오징어와 채소를 썰어요.",
+    "양념을 섞어 두어요.",
+    "센 불에 채소를 볶다 오징어·양념을 넣고 3분 볶아요."
+   ]
+  },
+  {
+   "id": 18,
+   "name": "연어 스테이크",
+   "main_type": "해산물",
+   "dish_type": "볶음·구이",
+   "cuisine": "양식",
+   "cook_time": 20,
+   "difficulty": "보통",
+   "calorie": 450,
+   "popularity": 74,
+   "tags": [
+    "#손님초대",
+    "#다이어트"
+   ],
+   "description": "버터와 레몬으로 마무리하는 연어 구이.",
+   "base_serving": 1,
+   "is_vegan": false,
+   "ingredients": [
+    {
+     "ingredient_id": 33,
+     "amount": 150,
+     "unit": "g",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 39,
+     "amount": 1,
+     "unit": "큰술",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 21,
+     "amount": 0.25,
+     "unit": "개",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 10,
+     "amount": 2,
+     "unit": "쪽",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 46,
+     "amount": 0.3,
+     "unit": "작은술",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 50,
+     "amount": 0.2,
+     "unit": "작은술",
+     "is_main": false
+    }
+   ],
+   "steps": [
+    "연어에 소금·후추를 뿌려요.",
+    "팬에 껍질 쪽부터 4분, 뒤집어 3분 구워요.",
+    "버터·마늘을 넣어 끼얹고 레몬즙을 뿌려요."
+   ]
+  },
+  {
+   "id": 19,
+   "name": "바지락 버터찜",
+   "main_type": "해산물",
+   "dish_type": "안주",
+   "cuisine": "일식",
+   "cook_time": 15,
+   "difficulty": "쉬움",
+   "calorie": 210,
+   "popularity": 72,
+   "tags": [
+    "#야식"
+   ],
+   "description": "버터 향 가득한 바지락 찜.",
+   "base_serving": 1,
+   "is_vegan": false,
+   "ingredients": [
+    {
+     "ingredient_id": 34,
+     "amount": 300,
+     "unit": "g",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 39,
+     "amount": 1,
+     "unit": "큰술",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 10,
+     "amount": 3,
+     "unit": "쪽",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 11,
+     "amount": 1,
+     "unit": "개",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 2,
+     "amount": 0.33,
+     "unit": "대",
+     "is_main": false
+    }
+   ],
+   "steps": [
+    "버터에 편 마늘을 볶아요.",
+    "바지락·물 50ml를 넣고 뚜껑 덮어 입이 벌어질 때까지 익혀요.",
+    "청양고추·대파를 넣어요."
+   ]
+  },
+  {
+   "id": 20,
+   "name": "어묵탕",
+   "main_type": "해산물",
+   "dish_type": "국·찌개",
+   "cuisine": "한식",
+   "cook_time": 20,
+   "difficulty": "쉬움",
+   "calorie": 300,
+   "popularity": 79,
+   "tags": [
+    "#해장",
+    "#야식"
+   ],
+   "description": "무로 시원하게 우린 국물의 어묵탕.",
+   "base_serving": 1,
+   "is_vegan": false,
+   "ingredients": [
+    {
+     "ingredient_id": 68,
+     "amount": 150,
+     "unit": "g",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 17,
+     "amount": 0.17,
+     "unit": "개",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 2,
+     "amount": 0.33,
+     "unit": "대",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 11,
+     "amount": 1,
+     "unit": "개",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 45,
+     "amount": 1,
+     "unit": "큰술",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 10,
+     "amount": 1,
+     "unit": "쪽",
+     "is_main": false
+    }
+   ],
+   "steps": [
+    "무를 납작하게 썰어 물 500ml에 10분 끓여요.",
+    "어묵·간장·마늘을 넣고 5분 끓여요.",
+    "대파·청양고추를 넣어요."
+   ]
+  },
+  {
+   "id": 21,
+   "name": "감자채 볶음",
+   "main_type": "채소",
+   "dish_type": "반찬",
+   "cuisine": "한식",
+   "cook_time": 15,
+   "difficulty": "쉬움",
+   "calorie": 190,
+   "popularity": 77,
+   "tags": [
+    "#도시락",
+    "#15분요리"
+   ],
+   "description": "얇게 채 썬 감자를 볶은 도시락 반찬.",
+   "base_serving": 1,
+   "is_vegan": true,
+   "ingredients": [
+    {
+     "ingredient_id": 4,
+     "amount": 1,
+     "unit": "개",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 1,
+     "amount": 0.25,
+     "unit": "개",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 5,
+     "amount": 0.25,
+     "unit": "개",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 46,
+     "amount": 0.3,
+     "unit": "작은술",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 48,
+     "amount": 1,
+     "unit": "큰술",
+     "is_main": false
+    }
+   ],
+   "steps": [
+    "감자를 채 썰어 물에 담가 전분을 빼요.",
+    "양파·당근도 채 썰어요.",
+    "기름에 함께 볶고 소금으로 간해요."
+   ]
+  },
+  {
+   "id": 22,
+   "name": "시금치 나물",
+   "main_type": "채소",
+   "dish_type": "반찬",
+   "cuisine": "한식",
+   "cook_time": 10,
+   "difficulty": "쉬움",
+   "calorie": 90,
+   "popularity": 70,
+   "tags": [
+    "#다이어트",
+    "#15분요리"
+   ],
+   "description": "고소한 참기름 시금치 무침.",
+   "base_serving": 1,
+   "is_vegan": true,
+   "ingredients": [
+    {
+     "ingredient_id": 9,
+     "amount": 0.5,
+     "unit": "단",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 10,
+     "amount": 1,
+     "unit": "쪽",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 49,
+     "amount": 1,
+     "unit": "작은술",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 46,
+     "amount": 0.3,
+     "unit": "작은술",
+     "is_main": false
+    }
+   ],
+   "steps": [
+    "시금치를 끓는 물에 30초 데쳐 찬물에 헹궈요.",
+    "물기를 짜요.",
+    "다진 마늘·참기름·소금으로 무쳐요."
+   ]
+  },
+  {
+   "id": 23,
+   "name": "콩나물국",
+   "main_type": "채소",
+   "dish_type": "국·찌개",
+   "cuisine": "한식",
+   "cook_time": 15,
+   "difficulty": "쉬움",
+   "calorie": 70,
+   "popularity": 81,
+   "tags": [
+    "#해장"
+   ],
+   "description": "맑고 시원한 해장국.",
+   "base_serving": 1,
+   "is_vegan": true,
+   "ingredients": [
+    {
+     "ingredient_id": 14,
+     "amount": 150,
+     "unit": "g",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 2,
+     "amount": 0.33,
+     "unit": "대",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 10,
+     "amount": 1,
+     "unit": "쪽",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 11,
+     "amount": 1,
+     "unit": "개",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 46,
+     "amount": 0.5,
+     "unit": "작은술",
+     "is_main": false
+    }
+   ],
+   "steps": [
+    "물 500ml에 콩나물을 넣고 뚜껑 덮어 5분 끓여요.",
+    "다진 마늘·소금을 넣어요.",
+    "대파·청양고추를 넣고 1분 더."
+   ]
+  },
+  {
+   "id": 24,
+   "name": "양배추 참치 덮밥",
+   "main_type": "해산물",
+   "dish_type": "밥·덮밥",
+   "cuisine": "한식",
+   "cook_time": 15,
+   "difficulty": "쉬움",
+   "calorie": 520,
+   "popularity": 75,
+   "tags": [
+    "#도시락",
+    "#15분요리"
+   ],
+   "description": "양배추를 볶아 참치와 함께 얹은 덮밥.",
+   "base_serving": 1,
+   "is_vegan": false,
+   "ingredients": [
+    {
+     "ingredient_id": 61,
+     "amount": 1,
+     "unit": "개",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 6,
+     "amount": 0.125,
+     "unit": "통",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 67,
+     "amount": 1,
+     "unit": "캔",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 45,
+     "amount": 1,
+     "unit": "큰술",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 49,
+     "amount": 1,
+     "unit": "작은술",
+     "is_main": false
+    }
+   ],
+   "steps": [
+    "양배추를 채 썰어요.",
+    "참치 기름에 양배추를 볶아요.",
+    "참치·간장을 넣고 볶아 밥에 올리고 참기름을 둘러요."
+   ]
+  },
+  {
+   "id": 25,
+   "name": "브로콜리 두부 볶음",
+   "main_type": "비건",
+   "dish_type": "볶음·구이",
+   "cuisine": "중식",
+   "cook_time": 15,
+   "difficulty": "쉬움",
+   "calorie": 260,
+   "popularity": 73,
+   "tags": [
+    "#다이어트"
+   ],
+   "description": "단백질 가득한 비건 볶음.",
+   "base_serving": 1,
+   "is_vegan": true,
+   "ingredients": [
+    {
+     "ingredient_id": 36,
+     "amount": 0.5,
+     "unit": "모",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 13,
+     "amount": 0.5,
+     "unit": "송이",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 10,
+     "amount": 2,
+     "unit": "쪽",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 45,
+     "amount": 1,
+     "unit": "큰술",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 48,
+     "amount": 1,
+     "unit": "큰술",
+     "is_main": false
+    }
+   ],
+   "steps": [
+    "두부는 깍둑 썰어 노릇하게 구워요.",
+    "브로콜리는 데쳐요.",
+    "마늘을 볶다가 두부·브로콜리·간장을 넣어 볶아요."
+   ]
+  },
+  {
+   "id": 26,
+   "name": "순두부찌개",
+   "main_type": "달걀·두부",
+   "dish_type": "국·찌개",
+   "cuisine": "한식",
+   "cook_time": 20,
+   "difficulty": "쉬움",
+   "calorie": 330,
+   "popularity": 89,
+   "tags": [
+    "#해장"
+   ],
+   "description": "바지락으로 감칠맛을 낸 순두부찌개.",
+   "base_serving": 1,
+   "is_vegan": false,
+   "ingredients": [
+    {
+     "ingredient_id": 37,
+     "amount": 1,
+     "unit": "봉",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 35,
+     "amount": 1,
+     "unit": "개",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 34,
+     "amount": 100,
+     "unit": "g",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 1,
+     "amount": 0.25,
+     "unit": "개",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 2,
+     "amount": 0.33,
+     "unit": "대",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 53,
+     "amount": 1,
+     "unit": "큰술",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 10,
+     "amount": 1,
+     "unit": "쪽",
+     "is_main": false
+    }
+   ],
+   "steps": [
+    "고춧가루·다진 마늘을 기름에 볶아 고추기름을 내요.",
+    "물 300ml·양파·바지락을 넣고 끓여요.",
+    "순두부를 넣고 달걀·대파를 올려요."
+   ]
+  },
+  {
+   "id": 27,
+   "name": "카레라이스",
+   "main_type": "고기",
+   "dish_type": "밥·덮밥",
+   "cuisine": "일식",
+   "cook_time": 30,
+   "difficulty": "쉬움",
+   "calorie": 650,
+   "popularity": 80,
+   "tags": [
+    "#도시락"
+   ],
+   "description": "감자·당근 듬뿍 기본 카레.",
+   "base_serving": 1,
+   "is_vegan": false,
+   "ingredients": [
+    {
+     "ingredient_id": 61,
+     "amount": 1,
+     "unit": "개",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 25,
+     "amount": 100,
+     "unit": "g",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 4,
+     "amount": 0.5,
+     "unit": "개",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 5,
+     "amount": 0.33,
+     "unit": "개",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 1,
+     "amount": 0.5,
+     "unit": "개",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 58,
+     "amount": 1,
+     "unit": "인분",
+     "is_main": 1
+    }
+   ],
+   "steps": [
+    "재료를 깍둑 썰어요.",
+    "고기·양파를 볶다가 감자·당근·물 250ml를 넣고 15분 끓여요.",
+    "카레가루를 풀어 5분 더 끓여 밥에 부어요."
+   ]
+  },
+  {
+   "id": 28,
+   "name": "크림 베이컨 파스타",
+   "main_type": "고기",
+   "dish_type": "면·파스타",
+   "cuisine": "양식",
+   "cook_time": 20,
+   "difficulty": "보통",
+   "calorie": 720,
+   "popularity": 78,
+   "tags": [
+    "#손님초대"
+   ],
+   "description": "생크림과 베이컨의 진한 크림 파스타.",
+   "base_serving": 1,
+   "is_vegan": false,
+   "ingredients": [
+    {
+     "ingredient_id": 62,
+     "amount": 80,
+     "unit": "g",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 30,
+     "amount": 3,
+     "unit": "줄",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 41,
+     "amount": 150,
+     "unit": "ml",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 1,
+     "amount": 0.25,
+     "unit": "개",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 10,
+     "amount": 2,
+     "unit": "쪽",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 40,
+     "amount": 1,
+     "unit": "장",
+     "is_main": false
+    }
+   ],
+   "steps": [
+    "면을 8분 삶아요.",
+    "베이컨·양파·마늘을 볶아요.",
+    "생크림·치즈를 넣고 끓이다 면을 넣어 버무려요."
+   ]
+  },
+  {
+   "id": 29,
+   "name": "아보카도 토스트",
+   "main_type": "채소",
+   "dish_type": "간식·디저트",
+   "cuisine": "양식",
+   "cook_time": 10,
+   "difficulty": "쉬움",
+   "calorie": 350,
+   "popularity": 71,
+   "tags": [
+    "#15분요리"
+   ],
+   "description": "으깬 아보카도와 달걀을 올린 토스트.",
+   "base_serving": 1,
+   "is_vegan": false,
+   "ingredients": [
+    {
+     "ingredient_id": 70,
+     "amount": 2,
+     "unit": "장",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 24,
+     "amount": 0.5,
+     "unit": "개",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 35,
+     "amount": 1,
+     "unit": "개",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 21,
+     "amount": 0.125,
+     "unit": "개",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 46,
+     "amount": 0.2,
+     "unit": "작은술",
+     "is_main": false
+    }
+   ],
+   "steps": [
+    "식빵을 구워요.",
+    "아보카도를 으깨 레몬즙·소금을 섞어요.",
+    "빵에 바르고 반숙 달걀을 올려요."
+   ]
+  },
+  {
+   "id": 30,
+   "name": "또띠아 피자",
+   "main_type": "채소",
+   "dish_type": "간식·디저트",
+   "cuisine": "양식",
+   "cook_time": 15,
+   "difficulty": "쉬움",
+   "calorie": 540,
+   "popularity": 77,
+   "tags": [
+    "#야식"
+   ],
+   "description": "프라이팬으로 만드는 얇은 피자.",
+   "base_serving": 1,
+   "is_vegan": false,
+   "ingredients": [
+    {
+     "ingredient_id": 69,
+     "amount": 1,
+     "unit": "장",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 43,
+     "amount": 60,
+     "unit": "g",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 59,
+     "amount": 2,
+     "unit": "큰술",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 1,
+     "amount": 0.25,
+     "unit": "개",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 12,
+     "amount": 0.25,
+     "unit": "개",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 7,
+     "amount": 30,
+     "unit": "g",
+     "is_main": false
+    }
+   ],
+   "steps": [
+    "또띠아에 케첩을 펴 발라요.",
+    "채소와 모짜렐라를 올려요.",
+    "뚜껑 덮어 약불에 치즈가 녹을 때까지 구워요."
+   ]
+  },
+  {
+   "id": 31,
+   "name": "오이 무침",
+   "main_type": "비건",
+   "dish_type": "반찬",
+   "cuisine": "한식",
+   "cook_time": 10,
+   "difficulty": "쉬움",
+   "calorie": 60,
+   "popularity": 68,
+   "tags": [
+    "#다이어트",
+    "#15분요리"
+   ],
+   "description": "아삭한 새콤달콤 오이 반찬.",
+   "base_serving": 1,
+   "is_vegan": true,
+   "ingredients": [
+    {
+     "ingredient_id": 19,
+     "amount": 1,
+     "unit": "개",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 53,
+     "amount": 0.5,
+     "unit": "큰술",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 47,
+     "amount": 0.5,
+     "unit": "큰술",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 46,
+     "amount": 0.3,
+     "unit": "작은술",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 49,
+     "amount": 1,
+     "unit": "작은술",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 10,
+     "amount": 1,
+     "unit": "쪽",
+     "is_main": false
+    }
+   ],
+   "steps": [
+    "오이를 얇게 썰어 소금에 10분 절여요.",
+    "물기를 짜요.",
+    "양념을 모두 넣고 무쳐요."
+   ]
+  },
+  {
+   "id": 32,
+   "name": "계란 대파 라면",
+   "main_type": "달걀·두부",
+   "dish_type": "면·파스타",
+   "cuisine": "한식",
+   "cook_time": 10,
+   "difficulty": "쉬움",
+   "calorie": 560,
+   "popularity": 93,
+   "tags": [
+    "#야식",
+    "#해장"
+   ],
+   "description": "대파와 달걀을 넣은 기본 라면.",
+   "base_serving": 1,
+   "is_vegan": false,
+   "ingredients": [
+    {
+     "ingredient_id": 63,
+     "amount": 1,
+     "unit": "개",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 35,
+     "amount": 1,
+     "unit": "개",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 2,
+     "amount": 0.33,
+     "unit": "대",
+     "is_main": false
+    }
+   ],
+   "steps": [
+    "물 550ml를 끓여요.",
+    "면·스프를 넣고 3분 끓여요.",
+    "달걀·대파를 넣고 1분 더."
+   ]
+  },
+  {
+   "id": 33,
+   "name": "야끼우동",
+   "main_type": "고기",
+   "dish_type": "면·파스타",
+   "cuisine": "일식",
+   "cook_time": 15,
+   "difficulty": "쉬움",
+   "calorie": 590,
+   "popularity": 76,
+   "tags": [
+    "#야식"
+   ],
+   "description": "굴소스로 볶은 우동.",
+   "base_serving": 1,
+   "is_vegan": false,
+   "ingredients": [
+    {
+     "ingredient_id": 64,
+     "amount": 1,
+     "unit": "개",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 25,
+     "amount": 50,
+     "unit": "g",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 6,
+     "amount": 0.125,
+     "unit": "통",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 1,
+     "amount": 0.25,
+     "unit": "개",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 54,
+     "amount": 1,
+     "unit": "큰술",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 45,
+     "amount": 0.5,
+     "unit": "큰술",
+     "is_main": false
+    }
+   ],
+   "steps": [
+    "우동면을 데쳐요.",
+    "고기·양배추·양파를 볶아요.",
+    "면·굴소스·간장을 넣고 볶아요."
+   ]
+  },
+  {
+   "id": 34,
+   "name": "바나나 두유 스무디",
+   "main_type": "비건",
+   "dish_type": "간식·디저트",
+   "cuisine": "양식",
+   "cook_time": 5,
+   "difficulty": "쉬움",
+   "calorie": 230,
+   "popularity": 69,
+   "tags": [
+    "#다이어트",
+    "#15분요리"
+   ],
+   "description": "아침 대용 비건 스무디.",
+   "base_serving": 1,
+   "is_vegan": true,
+   "ingredients": [
+    {
+     "ingredient_id": 23,
+     "amount": 1,
+     "unit": "개",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 44,
+     "amount": 190,
+     "unit": "ml",
+     "is_main": 1
+    }
+   ],
+   "steps": [
+    "바나나를 잘라요.",
+    "두유와 함께 갈아요."
+   ]
+  },
+  {
+   "id": 35,
+   "name": "새우 볶음밥",
+   "main_type": "해산물",
+   "dish_type": "밥·덮밥",
+   "cuisine": "아시안",
+   "cook_time": 15,
+   "difficulty": "쉬움",
+   "calorie": 580,
+   "popularity": 84,
+   "tags": [
+    "#15분요리"
+   ],
+   "description": "굴소스와 청양고추로 맛을 낸 동남아풍 볶음밥.",
+   "base_serving": 1,
+   "is_vegan": false,
+   "ingredients": [
+    {
+     "ingredient_id": 61,
+     "amount": 1,
+     "unit": "개",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 31,
+     "amount": 100,
+     "unit": "g",
+     "is_main": 1
+    },
+    {
+     "ingredient_id": 35,
+     "amount": 1,
+     "unit": "개",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 1,
+     "amount": 0.25,
+     "unit": "개",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 54,
+     "amount": 1,
+     "unit": "큰술",
+     "is_main": false
+    },
+    {
+     "ingredient_id": 11,
+     "amount": 1,
+     "unit": "개",
+     "is_main": false
+    }
+   ],
+   "steps": [
+    "새우를 해동하고 양파·고추를 다져요.",
+    "달걀을 스크램블해 덜어요.",
+    "새우·양파를 볶다 밥·굴소스·달걀을 넣어 볶아요."
+   ]
+  }
+ ],
+ "products": [
+  {
+   "id": 1,
+   "ingredient_id": 1,
+   "name": "양파 1개",
+   "category": "채소",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 900,
+   "stock": 50,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 2,
+   "ingredient_id": 1,
+   "name": "양파 2인분",
+   "category": "채소",
+   "serving_type": "2인분",
+   "weight": "",
+   "price": 1600,
+   "stock": 30,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 3,
+   "ingredient_id": 1,
+   "name": "양파 3~4인분",
+   "category": "채소",
+   "serving_type": "3~4인분",
+   "weight": "",
+   "price": 2900,
+   "stock": 30,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 4,
+   "ingredient_id": 2,
+   "name": "손질 대파 1회분",
+   "category": "채소",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 1200,
+   "stock": 50,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 5,
+   "ingredient_id": 2,
+   "name": "대파 2인분",
+   "category": "채소",
+   "serving_type": "2인분",
+   "weight": "",
+   "price": 2200,
+   "stock": 30,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 6,
+   "ingredient_id": 2,
+   "name": "대파 3~4인분",
+   "category": "채소",
+   "serving_type": "3~4인분",
+   "weight": "",
+   "price": 3800,
+   "stock": 30,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 7,
+   "ingredient_id": 3,
+   "name": "애호박 1/2개",
+   "category": "채소",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 1100,
+   "stock": 50,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 8,
+   "ingredient_id": 3,
+   "name": "애호박 2인분",
+   "category": "채소",
+   "serving_type": "2인분",
+   "weight": "",
+   "price": 2000,
+   "stock": 30,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 9,
+   "ingredient_id": 3,
+   "name": "애호박 3~4인분",
+   "category": "채소",
+   "serving_type": "3~4인분",
+   "weight": "",
+   "price": 3500,
+   "stock": 30,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 10,
+   "ingredient_id": 4,
+   "name": "감자 1개",
+   "category": "채소",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 800,
+   "stock": 50,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 11,
+   "ingredient_id": 4,
+   "name": "감자 2인분",
+   "category": "채소",
+   "serving_type": "2인분",
+   "weight": "",
+   "price": 1400,
+   "stock": 30,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 12,
+   "ingredient_id": 4,
+   "name": "감자 3~4인분",
+   "category": "채소",
+   "serving_type": "3~4인분",
+   "weight": "",
+   "price": 2600,
+   "stock": 30,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 13,
+   "ingredient_id": 5,
+   "name": "당근 1/2개",
+   "category": "채소",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 700,
+   "stock": 50,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 14,
+   "ingredient_id": 5,
+   "name": "당근 2인분",
+   "category": "채소",
+   "serving_type": "2인분",
+   "weight": "",
+   "price": 1300,
+   "stock": 30,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 15,
+   "ingredient_id": 5,
+   "name": "당근 3~4인분",
+   "category": "채소",
+   "serving_type": "3~4인분",
+   "weight": "",
+   "price": 2200,
+   "stock": 30,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 16,
+   "ingredient_id": 6,
+   "name": "양배추 1/8통",
+   "category": "채소",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 1300,
+   "stock": 50,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 17,
+   "ingredient_id": 6,
+   "name": "양배추 2인분",
+   "category": "채소",
+   "serving_type": "2인분",
+   "weight": "",
+   "price": 2300,
+   "stock": 30,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 18,
+   "ingredient_id": 6,
+   "name": "양배추 3~4인분",
+   "category": "채소",
+   "serving_type": "3~4인분",
+   "weight": "",
+   "price": 4200,
+   "stock": 30,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 19,
+   "ingredient_id": 7,
+   "name": "모둠 버섯 100g",
+   "category": "채소",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 1900,
+   "stock": 50,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 20,
+   "ingredient_id": 7,
+   "name": "버섯 2인분",
+   "category": "채소",
+   "serving_type": "2인분",
+   "weight": "",
+   "price": 3400,
+   "stock": 30,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 21,
+   "ingredient_id": 7,
+   "name": "버섯 3~4인분",
+   "category": "채소",
+   "serving_type": "3~4인분",
+   "weight": "",
+   "price": 6100,
+   "stock": 30,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 22,
+   "ingredient_id": 8,
+   "name": "청경채 1회분",
+   "category": "채소",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 1000,
+   "stock": 50,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 23,
+   "ingredient_id": 9,
+   "name": "시금치 1/2단",
+   "category": "채소",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 1500,
+   "stock": 50,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 24,
+   "ingredient_id": 10,
+   "name": "깐마늘 50g",
+   "category": "채소",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 1200,
+   "stock": 50,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 25,
+   "ingredient_id": 11,
+   "name": "청양고추 3개",
+   "category": "채소",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 700,
+   "stock": 50,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 26,
+   "ingredient_id": 12,
+   "name": "파프리카 1/2개",
+   "category": "채소",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 1100,
+   "stock": 50,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 27,
+   "ingredient_id": 13,
+   "name": "브로콜리 1/2송이",
+   "category": "채소",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 1400,
+   "stock": 50,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 28,
+   "ingredient_id": 14,
+   "name": "콩나물 150g",
+   "category": "채소",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 900,
+   "stock": 50,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 29,
+   "ingredient_id": 15,
+   "name": "깻잎 10장",
+   "category": "채소",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 800,
+   "stock": 50,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 30,
+   "ingredient_id": 16,
+   "name": "셀러리 1/2대",
+   "category": "채소",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 1200,
+   "stock": 50,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 31,
+   "ingredient_id": 17,
+   "name": "무 1/6개",
+   "category": "채소",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 900,
+   "stock": 50,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 32,
+   "ingredient_id": 18,
+   "name": "토마토 1개",
+   "category": "채소",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 1100,
+   "stock": 50,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 33,
+   "ingredient_id": 18,
+   "name": "토마토 2인분",
+   "category": "채소",
+   "serving_type": "2인분",
+   "weight": "",
+   "price": 2000,
+   "stock": 30,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 34,
+   "ingredient_id": 18,
+   "name": "토마토 3~4인분",
+   "category": "채소",
+   "serving_type": "3~4인분",
+   "weight": "",
+   "price": 3500,
+   "stock": 30,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 35,
+   "ingredient_id": 19,
+   "name": "오이 1개",
+   "category": "채소",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 800,
+   "stock": 50,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 36,
+   "ingredient_id": 20,
+   "name": "방울토마토 150g",
+   "category": "과일",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 2200,
+   "stock": 50,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 37,
+   "ingredient_id": 21,
+   "name": "레몬 1개",
+   "category": "과일",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 900,
+   "stock": 50,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 38,
+   "ingredient_id": 22,
+   "name": "사과 1개",
+   "category": "과일",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 1500,
+   "stock": 50,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 39,
+   "ingredient_id": 23,
+   "name": "바나나 2개",
+   "category": "과일",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 1200,
+   "stock": 50,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 40,
+   "ingredient_id": 24,
+   "name": "아보카도 1개",
+   "category": "과일",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 1900,
+   "stock": 50,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 41,
+   "ingredient_id": 25,
+   "name": "돼지 앞다리살 150g",
+   "category": "정육",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 3900,
+   "stock": 50,
+   "is_vegan": false,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 42,
+   "ingredient_id": 25,
+   "name": "돼지고기 2인분",
+   "category": "정육",
+   "serving_type": "2인분",
+   "weight": "",
+   "price": 7000,
+   "stock": 30,
+   "is_vegan": false,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 43,
+   "ingredient_id": 25,
+   "name": "돼지고기 3~4인분",
+   "category": "정육",
+   "serving_type": "3~4인분",
+   "weight": "",
+   "price": 12500,
+   "stock": 30,
+   "is_vegan": false,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 44,
+   "ingredient_id": 26,
+   "name": "삼겹살 200g",
+   "category": "정육",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 6900,
+   "stock": 50,
+   "is_vegan": false,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 45,
+   "ingredient_id": 26,
+   "name": "삼겹살 2인분",
+   "category": "정육",
+   "serving_type": "2인분",
+   "weight": "",
+   "price": 12400,
+   "stock": 30,
+   "is_vegan": false,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 46,
+   "ingredient_id": 26,
+   "name": "삼겹살 3~4인분",
+   "category": "정육",
+   "serving_type": "3~4인분",
+   "weight": "",
+   "price": 22100,
+   "stock": 30,
+   "is_vegan": false,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 47,
+   "ingredient_id": 27,
+   "name": "불고기용 소고기 120g",
+   "category": "정육",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 6500,
+   "stock": 50,
+   "is_vegan": false,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 48,
+   "ingredient_id": 27,
+   "name": "소고기 2인분",
+   "category": "정육",
+   "serving_type": "2인분",
+   "weight": "",
+   "price": 11700,
+   "stock": 30,
+   "is_vegan": false,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 49,
+   "ingredient_id": 27,
+   "name": "소고기 3~4인분",
+   "category": "정육",
+   "serving_type": "3~4인분",
+   "weight": "",
+   "price": 20800,
+   "stock": 30,
+   "is_vegan": false,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 50,
+   "ingredient_id": 28,
+   "name": "닭가슴살 1팩",
+   "category": "정육",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 2500,
+   "stock": 50,
+   "is_vegan": false,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 51,
+   "ingredient_id": 28,
+   "name": "닭가슴살 2인분",
+   "category": "정육",
+   "serving_type": "2인분",
+   "weight": "",
+   "price": 4500,
+   "stock": 30,
+   "is_vegan": false,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 52,
+   "ingredient_id": 28,
+   "name": "닭가슴살 3~4인분",
+   "category": "정육",
+   "serving_type": "3~4인분",
+   "weight": "",
+   "price": 8000,
+   "stock": 30,
+   "is_vegan": false,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 53,
+   "ingredient_id": 29,
+   "name": "닭다리살 200g",
+   "category": "정육",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 4500,
+   "stock": 50,
+   "is_vegan": false,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 54,
+   "ingredient_id": 29,
+   "name": "닭다리살 2인분",
+   "category": "정육",
+   "serving_type": "2인분",
+   "weight": "",
+   "price": 8100,
+   "stock": 30,
+   "is_vegan": false,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 55,
+   "ingredient_id": 29,
+   "name": "닭다리살 3~4인분",
+   "category": "정육",
+   "serving_type": "3~4인분",
+   "weight": "",
+   "price": 14400,
+   "stock": 30,
+   "is_vegan": false,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 56,
+   "ingredient_id": 30,
+   "name": "베이컨 3줄",
+   "category": "정육",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 2400,
+   "stock": 50,
+   "is_vegan": false,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 57,
+   "ingredient_id": 31,
+   "name": "손질 냉동 새우 100g",
+   "category": "수산",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 4900,
+   "stock": 50,
+   "is_vegan": false,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 58,
+   "ingredient_id": 31,
+   "name": "냉동 새우 2인분",
+   "category": "수산",
+   "serving_type": "2인분",
+   "weight": "",
+   "price": 8800,
+   "stock": 30,
+   "is_vegan": false,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 59,
+   "ingredient_id": 31,
+   "name": "냉동 새우 3~4인분",
+   "category": "수산",
+   "serving_type": "3~4인분",
+   "weight": "",
+   "price": 15700,
+   "stock": 30,
+   "is_vegan": false,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 60,
+   "ingredient_id": 32,
+   "name": "손질 오징어 1마리",
+   "category": "수산",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 5900,
+   "stock": 50,
+   "is_vegan": false,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 61,
+   "ingredient_id": 33,
+   "name": "생연어 150g",
+   "category": "수산",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 7900,
+   "stock": 50,
+   "is_vegan": false,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 62,
+   "ingredient_id": 34,
+   "name": "해감 바지락 300g",
+   "category": "수산",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 4500,
+   "stock": 50,
+   "is_vegan": false,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 63,
+   "ingredient_id": 35,
+   "name": "계란 4구",
+   "category": "달걀·두부",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 1900,
+   "stock": 50,
+   "is_vegan": false,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 64,
+   "ingredient_id": 35,
+   "name": "계란 2인분",
+   "category": "달걀·두부",
+   "serving_type": "2인분",
+   "weight": "",
+   "price": 3400,
+   "stock": 30,
+   "is_vegan": false,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 65,
+   "ingredient_id": 35,
+   "name": "계란 3~4인분",
+   "category": "달걀·두부",
+   "serving_type": "3~4인분",
+   "weight": "",
+   "price": 6100,
+   "stock": 30,
+   "is_vegan": false,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 66,
+   "ingredient_id": 36,
+   "name": "두부 반 모",
+   "category": "달걀·두부",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 1100,
+   "stock": 50,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 67,
+   "ingredient_id": 36,
+   "name": "두부 2인분",
+   "category": "달걀·두부",
+   "serving_type": "2인분",
+   "weight": "",
+   "price": 2000,
+   "stock": 30,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 68,
+   "ingredient_id": 36,
+   "name": "두부 3~4인분",
+   "category": "달걀·두부",
+   "serving_type": "3~4인분",
+   "weight": "",
+   "price": 3500,
+   "stock": 30,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 69,
+   "ingredient_id": 37,
+   "name": "순두부 1봉",
+   "category": "달걀·두부",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 1300,
+   "stock": 50,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 70,
+   "ingredient_id": 38,
+   "name": "우유 200ml",
+   "category": "유제품",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 1200,
+   "stock": 50,
+   "is_vegan": false,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 71,
+   "ingredient_id": 38,
+   "name": "우유 2인분",
+   "category": "유제품",
+   "serving_type": "2인분",
+   "weight": "",
+   "price": 2200,
+   "stock": 30,
+   "is_vegan": false,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 72,
+   "ingredient_id": 38,
+   "name": "우유 3~4인분",
+   "category": "유제품",
+   "serving_type": "3~4인분",
+   "weight": "",
+   "price": 3800,
+   "stock": 30,
+   "is_vegan": false,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 73,
+   "ingredient_id": 39,
+   "name": "버터 미니 3개",
+   "category": "유제품",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 2400,
+   "stock": 50,
+   "is_vegan": false,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 74,
+   "ingredient_id": 40,
+   "name": "슬라이스 치즈 4장",
+   "category": "유제품",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 1800,
+   "stock": 50,
+   "is_vegan": false,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 75,
+   "ingredient_id": 41,
+   "name": "생크림 200ml",
+   "category": "유제품",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 2900,
+   "stock": 50,
+   "is_vegan": false,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 76,
+   "ingredient_id": 42,
+   "name": "플레인 요거트 2개",
+   "category": "유제품",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 2200,
+   "stock": 50,
+   "is_vegan": false,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 77,
+   "ingredient_id": 43,
+   "name": "모짜렐라 100g",
+   "category": "유제품",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 2900,
+   "stock": 50,
+   "is_vegan": false,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 78,
+   "ingredient_id": 44,
+   "name": "무가당 두유 190ml",
+   "category": "유제품",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 900,
+   "stock": 50,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 79,
+   "ingredient_id": 45,
+   "name": "간장 미니",
+   "category": "양념",
+   "serving_type": "소용량",
+   "weight": "",
+   "price": 1500,
+   "stock": 50,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 80,
+   "ingredient_id": 46,
+   "name": "소금 미니",
+   "category": "양념",
+   "serving_type": "소용량",
+   "weight": "",
+   "price": 900,
+   "stock": 50,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 81,
+   "ingredient_id": 47,
+   "name": "설탕 미니",
+   "category": "양념",
+   "serving_type": "소용량",
+   "weight": "",
+   "price": 900,
+   "stock": 50,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 82,
+   "ingredient_id": 48,
+   "name": "식용유 250ml",
+   "category": "양념",
+   "serving_type": "소용량",
+   "weight": "",
+   "price": 1900,
+   "stock": 50,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 83,
+   "ingredient_id": 49,
+   "name": "참기름 미니",
+   "category": "양념",
+   "serving_type": "소용량",
+   "weight": "",
+   "price": 2900,
+   "stock": 50,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 84,
+   "ingredient_id": 50,
+   "name": "후추 미니",
+   "category": "양념",
+   "serving_type": "소용량",
+   "weight": "",
+   "price": 1200,
+   "stock": 50,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 85,
+   "ingredient_id": 51,
+   "name": "고추장 소용량",
+   "category": "양념",
+   "serving_type": "소용량",
+   "weight": "",
+   "price": 1900,
+   "stock": 50,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 86,
+   "ingredient_id": 52,
+   "name": "된장 소용량",
+   "category": "양념",
+   "serving_type": "소용량",
+   "weight": "",
+   "price": 1900,
+   "stock": 50,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 87,
+   "ingredient_id": 53,
+   "name": "고춧가루 50g",
+   "category": "양념",
+   "serving_type": "소용량",
+   "weight": "",
+   "price": 2400,
+   "stock": 50,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 88,
+   "ingredient_id": 54,
+   "name": "굴소스 미니",
+   "category": "양념",
+   "serving_type": "소용량",
+   "weight": "",
+   "price": 1900,
+   "stock": 50,
+   "is_vegan": false,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 89,
+   "ingredient_id": 55,
+   "name": "들깨가루 50g",
+   "category": "양념",
+   "serving_type": "소용량",
+   "weight": "",
+   "price": 2400,
+   "stock": 50,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 90,
+   "ingredient_id": 56,
+   "name": "올리브유 미니",
+   "category": "양념",
+   "serving_type": "소용량",
+   "weight": "",
+   "price": 2900,
+   "stock": 50,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 91,
+   "ingredient_id": 57,
+   "name": "부침가루 소용량",
+   "category": "양념",
+   "serving_type": "소용량",
+   "weight": "",
+   "price": 1200,
+   "stock": 50,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 92,
+   "ingredient_id": 58,
+   "name": "카레 1인분",
+   "category": "양념",
+   "serving_type": "소용량",
+   "weight": "",
+   "price": 1300,
+   "stock": 50,
+   "is_vegan": false,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 93,
+   "ingredient_id": 59,
+   "name": "케첩 미니",
+   "category": "양념",
+   "serving_type": "소용량",
+   "weight": "",
+   "price": 900,
+   "stock": 50,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 94,
+   "ingredient_id": 60,
+   "name": "마요네즈 미니",
+   "category": "양념",
+   "serving_type": "소용량",
+   "weight": "",
+   "price": 900,
+   "stock": 50,
+   "is_vegan": false,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 95,
+   "ingredient_id": 61,
+   "name": "즉석밥 1개",
+   "category": "가공식품",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 1200,
+   "stock": 50,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 96,
+   "ingredient_id": 61,
+   "name": "즉석밥 2인분",
+   "category": "가공식품",
+   "serving_type": "2인분",
+   "weight": "",
+   "price": 2200,
+   "stock": 30,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 97,
+   "ingredient_id": 61,
+   "name": "즉석밥 3~4인분",
+   "category": "가공식품",
+   "serving_type": "3~4인분",
+   "weight": "",
+   "price": 3800,
+   "stock": 30,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 98,
+   "ingredient_id": 62,
+   "name": "파스타면 1인분 80g",
+   "category": "가공식품",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 900,
+   "stock": 50,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 99,
+   "ingredient_id": 62,
+   "name": "파스타면 2인분",
+   "category": "가공식품",
+   "serving_type": "2인분",
+   "weight": "",
+   "price": 1600,
+   "stock": 30,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 100,
+   "ingredient_id": 62,
+   "name": "파스타면 3~4인분",
+   "category": "가공식품",
+   "serving_type": "3~4인분",
+   "weight": "",
+   "price": 2900,
+   "stock": 30,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 101,
+   "ingredient_id": 63,
+   "name": "라면 1개",
+   "category": "가공식품",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 1000,
+   "stock": 50,
+   "is_vegan": false,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 102,
+   "ingredient_id": 64,
+   "name": "우동면 1인분",
+   "category": "가공식품",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 1100,
+   "stock": 50,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 103,
+   "ingredient_id": 65,
+   "name": "포기김치 300g",
+   "category": "가공식품",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 3500,
+   "stock": 50,
+   "is_vegan": false,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 104,
+   "ingredient_id": 65,
+   "name": "김치 2인분",
+   "category": "가공식품",
+   "serving_type": "2인분",
+   "weight": "",
+   "price": 6300,
+   "stock": 30,
+   "is_vegan": false,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 105,
+   "ingredient_id": 65,
+   "name": "김치 3~4인분",
+   "category": "가공식품",
+   "serving_type": "3~4인분",
+   "weight": "",
+   "price": 11200,
+   "stock": 30,
+   "is_vegan": false,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 106,
+   "ingredient_id": 66,
+   "name": "스팸 200g",
+   "category": "가공식품",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 3900,
+   "stock": 50,
+   "is_vegan": false,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 107,
+   "ingredient_id": 67,
+   "name": "참치캔 100g",
+   "category": "가공식품",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 1900,
+   "stock": 50,
+   "is_vegan": false,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 108,
+   "ingredient_id": 68,
+   "name": "사각어묵 150g",
+   "category": "가공식품",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 1900,
+   "stock": 50,
+   "is_vegan": false,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 109,
+   "ingredient_id": 69,
+   "name": "또띠아 2장",
+   "category": "가공식품",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 1500,
+   "stock": 50,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 110,
+   "ingredient_id": 70,
+   "name": "식빵 4장",
+   "category": "가공식품",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 1800,
+   "stock": 50,
+   "is_vegan": false,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 111,
+   "ingredient_id": null,
+   "name": "후식 과일컵",
+   "category": "간식",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 2500,
+   "stock": 40,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 112,
+   "ingredient_id": null,
+   "name": "견과 한줌 3봉",
+   "category": "간식",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 2900,
+   "stock": 40,
+   "is_vegan": true,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 113,
+   "ingredient_id": null,
+   "name": "그릭요거트 컵",
+   "category": "간식",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 2700,
+   "stock": 40,
+   "is_vegan": false,
+   "status": "판매중",
+   "recipe_id": null
+  },
+  {
+   "id": 114,
+   "ingredient_id": null,
+   "recipe_id": 9,
+   "name": "양파 제육볶음 밀키트 1인분",
+   "category": "밀키트",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 8400,
+   "stock": 20,
+   "is_vegan": false,
+   "status": "판매중"
+  },
+  {
+   "id": 115,
+   "ingredient_id": null,
+   "recipe_id": 9,
+   "name": "양파 제육볶음 밀키트 2인분",
+   "category": "밀키트",
+   "serving_type": "2인분",
+   "weight": "",
+   "price": 14300,
+   "stock": 20,
+   "is_vegan": false,
+   "status": "판매중"
+  },
+  {
+   "id": 116,
+   "ingredient_id": null,
+   "recipe_id": 7,
+   "name": "두부 된장찌개 밀키트 1인분",
+   "category": "밀키트",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 6400,
+   "stock": 20,
+   "is_vegan": true,
+   "status": "판매중"
+  },
+  {
+   "id": 117,
+   "ingredient_id": null,
+   "recipe_id": 7,
+   "name": "두부 된장찌개 밀키트 2인분",
+   "category": "밀키트",
+   "serving_type": "2인분",
+   "weight": "",
+   "price": 10800,
+   "stock": 20,
+   "is_vegan": true,
+   "status": "판매중"
+  },
+  {
+   "id": 118,
+   "ingredient_id": null,
+   "recipe_id": 3,
+   "name": "들깨 버섯 파스타 밀키트 1인분",
+   "category": "밀키트",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 7600,
+   "stock": 20,
+   "is_vegan": true,
+   "status": "판매중"
+  },
+  {
+   "id": 119,
+   "ingredient_id": null,
+   "recipe_id": 3,
+   "name": "들깨 버섯 파스타 밀키트 2인분",
+   "category": "밀키트",
+   "serving_type": "2인분",
+   "weight": "",
+   "price": 13000,
+   "stock": 20,
+   "is_vegan": true,
+   "status": "판매중"
+  },
+  {
+   "id": 120,
+   "ingredient_id": null,
+   "recipe_id": 15,
+   "name": "참치 김치찌개 밀키트 1인분",
+   "category": "밀키트",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 8100,
+   "stock": 20,
+   "is_vegan": false,
+   "status": "판매중"
+  },
+  {
+   "id": 121,
+   "ingredient_id": null,
+   "recipe_id": 15,
+   "name": "참치 김치찌개 밀키트 2인분",
+   "category": "밀키트",
+   "serving_type": "2인분",
+   "weight": "",
+   "price": 13800,
+   "stock": 20,
+   "is_vegan": false,
+   "status": "판매중"
+  },
+  {
+   "id": 122,
+   "ingredient_id": null,
+   "recipe_id": 4,
+   "name": "새우 애호박 덮밥 밀키트 1인분",
+   "category": "밀키트",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 7500,
+   "stock": 20,
+   "is_vegan": false,
+   "status": "판매중"
+  },
+  {
+   "id": 123,
+   "ingredient_id": null,
+   "recipe_id": 4,
+   "name": "새우 애호박 덮밥 밀키트 2인분",
+   "category": "밀키트",
+   "serving_type": "2인분",
+   "weight": "",
+   "price": 12800,
+   "stock": 20,
+   "is_vegan": false,
+   "status": "판매중"
+  },
+  {
+   "id": 124,
+   "ingredient_id": null,
+   "recipe_id": 26,
+   "name": "순두부찌개 밀키트 1인분",
+   "category": "밀키트",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 9500,
+   "stock": 20,
+   "is_vegan": false,
+   "status": "판매중"
+  },
+  {
+   "id": 125,
+   "ingredient_id": null,
+   "recipe_id": 26,
+   "name": "순두부찌개 밀키트 2인분",
+   "category": "밀키트",
+   "serving_type": "2인분",
+   "weight": "",
+   "price": 16200,
+   "stock": 20,
+   "is_vegan": false,
+   "status": "판매중"
+  },
+  {
+   "id": 126,
+   "ingredient_id": null,
+   "recipe_id": 11,
+   "name": "소고기 버섯 덮밥 밀키트 1인분",
+   "category": "밀키트",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 7800,
+   "stock": 20,
+   "is_vegan": false,
+   "status": "판매중"
+  },
+  {
+   "id": 127,
+   "ingredient_id": null,
+   "recipe_id": 11,
+   "name": "소고기 버섯 덮밥 밀키트 2인분",
+   "category": "밀키트",
+   "serving_type": "2인분",
+   "weight": "",
+   "price": 13300,
+   "stock": 20,
+   "is_vegan": false,
+   "status": "판매중"
+  },
+  {
+   "id": 128,
+   "ingredient_id": null,
+   "recipe_id": 14,
+   "name": "삼겹살 김치찜 밀키트 1인분",
+   "category": "밀키트",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 10400,
+   "stock": 20,
+   "is_vegan": false,
+   "status": "판매중"
+  },
+  {
+   "id": 129,
+   "ingredient_id": null,
+   "recipe_id": 14,
+   "name": "삼겹살 김치찜 밀키트 2인분",
+   "category": "밀키트",
+   "serving_type": "2인분",
+   "weight": "",
+   "price": 17700,
+   "stock": 20,
+   "is_vegan": false,
+   "status": "판매중"
+  },
+  {
+   "id": 130,
+   "ingredient_id": null,
+   "recipe_id": 28,
+   "name": "크림 베이컨 파스타 밀키트 1인분",
+   "category": "밀키트",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 7600,
+   "stock": 20,
+   "is_vegan": false,
+   "status": "판매중"
+  },
+  {
+   "id": 131,
+   "ingredient_id": null,
+   "recipe_id": 28,
+   "name": "크림 베이컨 파스타 밀키트 2인분",
+   "category": "밀키트",
+   "serving_type": "2인분",
+   "weight": "",
+   "price": 12900,
+   "stock": 20,
+   "is_vegan": false,
+   "status": "판매중"
+  },
+  {
+   "id": 132,
+   "ingredient_id": null,
+   "recipe_id": 13,
+   "name": "닭다리살 간장구이 밀키트 1인분",
+   "category": "밀키트",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 5600,
+   "stock": 20,
+   "is_vegan": false,
+   "status": "판매중"
+  },
+  {
+   "id": 133,
+   "ingredient_id": null,
+   "recipe_id": 13,
+   "name": "닭다리살 간장구이 밀키트 2인분",
+   "category": "밀키트",
+   "serving_type": "2인분",
+   "weight": "",
+   "price": 9600,
+   "stock": 20,
+   "is_vegan": false,
+   "status": "판매중"
+  },
+  {
+   "id": 134,
+   "ingredient_id": null,
+   "recipe_id": 17,
+   "name": "오징어 볶음 밀키트 1인분",
+   "category": "밀키트",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 10800,
+   "stock": 20,
+   "is_vegan": false,
+   "status": "판매중"
+  },
+  {
+   "id": 135,
+   "ingredient_id": null,
+   "recipe_id": 17,
+   "name": "오징어 볶음 밀키트 2인분",
+   "category": "밀키트",
+   "serving_type": "2인분",
+   "weight": "",
+   "price": 18400,
+   "stock": 20,
+   "is_vegan": false,
+   "status": "판매중"
+  },
+  {
+   "id": 136,
+   "ingredient_id": null,
+   "recipe_id": 27,
+   "name": "카레라이스 밀키트 1인분",
+   "category": "밀키트",
+   "serving_type": "1인분",
+   "weight": "",
+   "price": 6800,
+   "stock": 20,
+   "is_vegan": false,
+   "status": "판매중"
+  },
+  {
+   "id": 137,
+   "ingredient_id": null,
+   "recipe_id": 27,
+   "name": "카레라이스 밀키트 2인분",
+   "category": "밀키트",
+   "serving_type": "2인분",
+   "weight": "",
+   "price": 11500,
+   "stock": 20,
+   "is_vegan": false,
+   "status": "판매중"
+  }
+ ],
+ "notices": [
+  {
+   "id": 1,
+   "category": "공지",
+   "title": "나홀로요리 시연 버전 안내",
+   "content": "이 사이트의 레시피·상품·가격은 모두 시연용 가상 데이터예요. 실제 결제와 배송은 이뤄지지 않아요."
+  },
+  {
+   "id": 2,
+   "category": "공지",
+   "title": "오후 8시 전 주문 시 내일 아침 도착",
+   "content": "평일 오후 8시까지 주문하면 다음 날 아침에 받아요. (시연용 안내)"
+  },
+  {
+   "id": 3,
+   "category": "FAQ",
+   "title": "1인분 상품은 얼마나 들어 있나요?",
+   "content": "레시피 1인분에 필요한 양을 기준으로 소분해요. 상품명에 들어 있는 양을 확인해 주세요."
+  },
+  {
+   "id": 4,
+   "category": "FAQ",
+   "title": "보관 가이드의 기간은 정확한가요?",
+   "content": "일반적인 기준이에요. 제품마다 다르니 포장에 적힌 소비기한을 먼저 확인해 주세요."
+  },
+  {
+   "id": 5,
+   "category": "FAQ",
+   "title": "남은 재료 식단은 어떻게 짜지나요?",
+   "content": "남은 재료를 가장 많이 쓰는 요리부터 고르고, 새로 산 재료가 남으면 다음 요일 요리에 이어 쓰도록 골라요."
+  }
+ ],
+ "reviews": [
+  {
+   "id": 1,
+   "recipe_id": 9,
+   "rating": 5,
+   "title": "밀키트로 15분 컷",
+   "content": "재료가 1인분만 손질돼서 와서 남는 게 없었어요. 양념도 딱 맞았어요.",
+   "name": "자취 3년차",
+   "sample": true
+  },
+  {
+   "id": 2,
+   "recipe_id": 2,
+   "rating": 5,
+   "title": "냉장고 털기 성공",
+   "content": "남은 김치랑 계란만 넣었는데 추천이 바로 나와서 좋았어요.",
+   "name": "퇴근 후 요리러",
+   "sample": true
+  },
+  {
+   "id": 3,
+   "recipe_id": 7,
+   "rating": 4,
+   "title": "남은 애호박 처리",
+   "content": "식단 플래너에서 애호박을 이어 쓰라고 해서 버리지 않았어요.",
+   "name": "신혼 6개월차",
+   "sample": true
+  },
+  {
+   "id": 4,
+   "recipe_id": 3,
+   "rating": 5,
+   "title": "비건인데 고소해요",
+   "content": "두유로 만든 크림이 생각보다 진해요. 비건 필터가 편해요.",
+   "name": "채식 1년차",
+   "sample": true
+  },
+  {
+   "id": 5,
+   "recipe_id": 15,
+   "rating": 4,
+   "title": "사진 한 장으로 추천",
+   "content": "야채칸 사진을 올렸더니 양파랑 대파를 알아보고 찌개를 추천해 줬어요.",
+   "name": "1인 가구",
+   "sample": true
+  },
+  {
+   "id": 6,
+   "recipe_id": 4,
+   "rating": 5,
+   "title": "2인분도 딱 맞게",
+   "content": "남편이랑 2인분 밀키트로 먹었는데 양이 적당했어요.",
+   "name": "신혼 1년차",
+   "sample": true
+  }
+ ],
+ "season": {
+  "title": "12월 제철 재료",
+  "text": "겨울에 단맛이 드는 재료로 만드는 따뜻한 한 끼",
+  "ingredients": [
+   "무",
+   "시금치",
+   "대파",
+   "브로콜리"
+  ],
+  "recipes": [
+   20,
+   22,
+   8,
+   25
+  ]
+ },
+ "fridge_samples": [
+  {
+   "id": 1,
+   "title": "예시 1 · 볶음 반찬 채소",
+   "ingredients": [
+    "감자",
+    "양파",
+    "당근",
+    "애호박"
+   ]
+  },
+  {
+   "id": 2,
+   "title": "예시 2 · 샐러드 채소",
+   "ingredients": [
+    "양배추",
+    "오이",
+    "방울토마토",
+    "브로콜리"
+   ]
+  },
+  {
+   "id": 3,
+   "title": "예시 3 · 국거리 채소",
+   "ingredients": [
+    "시금치",
+    "콩나물",
+    "무",
+    "청양고추"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% load nahollo %}
+{% block title %}주문서 · 나홀로요리{% endblock %}
+{% block body %}
+<main class="wrap narrow"><p class="crumb">홈 › 장바구니 › 주문서</p><div class="ph"><h1>주문서</h1></div>
+<form method="post" class="form">{% csrf_token %}
+<label class="f">받는 사람<input type="text" name="receiver" required value="{{ user.name }}"></label>
+<label class="f">배송지<input type="text" name="address" required value="{{ user.address }}" placeholder="도로명 주소"></label>
+<fieldset class="pay"><legend>결제 수단</legend><label><input type="radio" name="pay" value="카드" checked> 카드 (가상 결제)</label><label><input type="radio" name="pay" value="계좌이체"> 계좌이체 (가상 결제)</label></fieldset>
+<div class="sum flat">{% for i in items %}<div><span>{{ i.product.name }} ×{{ i.quantity }}</span><span>{{ i.subtotal|won }}</span></div>{% endfor %}<div><span>배송비</span><b>{{ fee|won }}</b></div><div class="tot"><span>결제 금액</span><b>{{ total|won }}</b></div></div>
+<button class="btn p lg full">{{ total|won }} 결제하기</button><p class="note">시연용이라 실제 결제는 일어나지 않아요.</p></form></main>
+{% endblock %}

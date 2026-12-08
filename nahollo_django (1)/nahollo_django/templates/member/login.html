@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}로그인 · 나홀로요리{% endblock %}
+{% block body %}
+<main class="wrap narrow"><p class="crumb">홈 › 로그인</p><div class="ph"><h1>로그인</h1></div>
+<form method="post" class="form">{% csrf_token %}<input type="hidden" name="next" value="{{ next }}">
+<label class="f">아이디<input type="text" name="username" required autocomplete="username" {% if error %}style="border-color:var(--tom)"{% endif %}></label>
+<label class="f">비밀번호<input type="password" name="password" required autocomplete="current-password" {% if error %}style="border-color:var(--tom)"{% endif %}></label>
+{% if error %}<p class="err">{{ error }}</p>{% endif %}
+<button class="btn p lg full">로그인</button></form>
+<p style="text-align:center;margin-top:18px">처음이세요? <a class="lk" href="{% url 'member:signup' %}">회원가입</a></p></main>
+{% endblock %}

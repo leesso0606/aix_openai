@@ -1,0 +1,274 @@
+{% extends "base.html" %}
+{% load static nahollo %}
+{% block title %}냉장고 사진 추천 · 나홀로요리{% endblock %}
+{% block body %}
+<style>
+    .photo-board .news-list {
+        border-top: 2px solid #333;
+        margin-bottom: 24px;
+    }
+
+    .photo-board .news-item {
+        display: grid;
+        grid-template-columns: 56px 150px minmax(0, 1fr) 90px;
+        align-items: center;
+        gap: 20px;
+        min-height: 145px;
+        padding: 16px 8px;
+        border-bottom: 1px solid var(--line);
+        color: inherit;
+    }
+
+    .photo-board .news-item:first-child {
+        grid-template-columns: 56px minmax(150px, 250px) minmax(0, 1fr) 90px;
+    }
+
+    .photo-board .news-item:hover {
+        background: #fafafa;
+    }
+
+    .photo-board .number,
+    .photo-board .category {
+        text-align: center;
+        color: var(--sub);
+        font-size: 14px;
+    }
+
+    .photo-board .thumb {
+        overflow: hidden;
+        aspect-ratio: 3 / 2;
+    }
+
+    .photo-board .thumb img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .photo-board .news-content h3 {
+        font-size: 18px;
+        margin-bottom: 8px;
+    }
+
+    .photo-board .news-content p,
+    .photo-board .date {
+        color: var(--sub);
+        font-size: 13px;
+    }
+
+    .photo-board .date {
+        display: block;
+        margin-top: 6px;
+    }
+
+    .photo-board .photo-upload .drop {
+        min-height: 130px;
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    .photo-board .photo-upload .prev img {
+        display: block;
+        width: 100%;
+        max-height: 220px;
+        object-fit: contain;
+    }
+
+    @media (max-width: 650px) {
+        .photo-board .news-item,
+        .photo-board .news-item:first-child {
+            grid-template-columns: 28px 82px minmax(0, 1fr);
+            gap: 10px;
+        }
+
+        .photo-board .photo-upload {
+            grid-column: 2 / -1;
+        }
+
+        .photo-board .news-item:first-child .news-content,
+        .photo-board .category {
+            grid-column: 2 / -1;
+        }
+
+        .photo-board .category {
+            text-align: left;
+        }
+
+        .photo-board .news-content h3 {
+            font-size: 16px;
+        }
+    }
+</style>
+
+<main class="wrap photo-board">
+    <p class="crumb">홈 › 메뉴추천 AI › 냉장고 사진 추천</p>
+    <div class="ph">
+        <h1>냉장고 사진으로 추천받기</h1>
+        <p>야채칸 사진을 올리면 채소를 알아보고 만들 수 있는 요리 2가지를 골라 드려요</p>
+    </div>
+    <ol class="steps3">
+        <li class="{% if step == 1 %}on{% else %}done{% endif %}"><b>1</b>사진 올리기</li>
+        <li class="{% if step == 2 %}on{% elif step == 3 %}done{% endif %}"><b>2</b>채소 확인</li>
+        <li class="{% if step == 3 %}on{% endif %}"><b>3</b>추천 요리 2가지</li>
+    </ol>
+    <div class="news-list">
+        <div class="news-item">
+            <div class="number">16</div>
+            <div class="photo-upload">
+                {% if img_url %}
+                    <div class="prev"><img src="{{ img_url }}" alt="올린 냉장고 사진"></div>
+                    <div class="row" style="margin-top:12px">
+                        <a class="btn" href="{% url 'recipe:photo' %}">다른 사진</a>
+                    </div>
+                {% else %}
+                    <form method="post" enctype="multipart/form-data" id="upf">
+                        {% csrf_token %}
+                        <label class="drop" for="pfile" id="drop">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                                <path d="M4 8h3l2-3h6l2 3h3v11H4z"/>
+                                <circle cx="12" cy="13" r="4"/>
+                            </svg>
+                            <b id="dropt">야채칸 사진을 끌어다 놓거나 눌러서 고르세요</b>
+                            <span class="meta">JPG · PNG · 10MB 이하 · 휴대폰에서는 바로 찍을 수 있어요</span>
+                        </label>
+                        <input id="pfile" class="sr" type="file" name="photo" accept="image/*" capture="environment" required>
+                        <button class="btn p lg full" style="margin-top:12px" id="upb" disabled>사진 분석하기</button>
+                    </form>
+                {% endif %}
+            </div>
+            <div class="news-content">
+                <h3>
+                    새로운 조식 메뉴와 이용요금 변경 안내
+                </h3>
+                <p>
+                    더욱 다양해진 메뉴와 함께 편안한 아침을 만나보세요.
+                </p>
+                <span class="date">
+                    2026.09.15
+                </span>
+            </div>
+            <div class="category">
+                FOREST
+            </div>
+        </div>
+
+        <a href="#" class="news-item">
+            <div class="number">15</div>
+            <div class="thumb">
+                <img
+                    src="https://images.unsplash.com/photo-1449157291145-7efd050a4d0e"
+                    alt="객실"
+                >
+            </div>
+            <div class="news-content">
+                <h3>
+                    편안한 여행을 위한 객실 서비스 안내
+                </h3>
+                <p>
+                    고객님의 편안한 휴식을 위한 새로운 서비스를 소개합니다.
+                </p>
+                <span class="date">
+                    2026.09.10
+                </span>
+            </div>
+            <div class="category">
+                FOREST
+            </div>
+        </a>
+
+        <a href="#" class="news-item">
+            <div class="number">14</div>
+            <div class="thumb">
+                <img
+                    src="https://images.unsplash.com/photo-1510798831971-661eb04b3739"
+                    alt="자연 속 휴식"
+                >
+            </div>
+            <div class="news-content">
+                <h3>
+                    자연 속에서 즐기는 특별한 휴식 프로그램
+                </h3>
+                <p>
+                    숲과 함께하는 다양한 프로그램을 경험해보세요.
+                </p>
+                <span class="date">
+                    2026.09.05
+                </span>
+            </div>
+            <div class="category">
+                FOREST
+            </div>
+        </a>
+
+        <a href="#" class="news-item">
+            <div class="number">13</div>
+            <div class="thumb">
+                <img
+                    src="https://images.unsplash.com/photo-1501785888041-af3ef285b470"
+                    alt="가을 풍경"
+                >
+            </div>
+            <div class="news-content">
+                <h3>
+                    가을 시즌 특별 패키지 출시
+                </h3>
+                <p>
+                    아름다운 가을 풍경과 함께하는 특별한 여행을 준비했습니다.
+                </p>
+                <span class="date">
+                    2026.08.28
+                </span>
+            </div>
+            <div class="category">
+                FOREST
+            </div>
+        </a>
+
+        <a href="#" class="news-item">
+            <div class="number">12</div>
+            <div class="thumb">
+                <img
+                    src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b"
+                    alt="산 풍경"
+                >
+            </div>
+            <div class="news-content">
+                <h3>
+                    더욱 편리해진 리조트 이용 안내
+                </h3>
+                <p>
+                    고객 여러분께 보다 편리한 서비스를 제공해 드립니다.
+                </p>
+                <span class="date">
+                    2026.08.20
+                </span>
+            </div>
+            <div class="category">
+                FOREST
+            </div>
+        </a>
+    </div>
+
+
+
+{% if img_url and ids %}<section class="sec" aria-labelledby="two-h"><div class="rh"><h2 id="two-h">오늘 추천 요리 <span>2</span></h2><span class="meta">{{ chips|join:", " }} 기준</span></div>
+{% if results %}<div class="two">{% for o in results %}<article class="twoc"><span class="rank">{{ forloop.counter }}</span>{% recipe_thumb o.recipe %}<div class="rb"><strong>{{ o.recipe.name }} {% if o.recipe.is_vegan %}<span class="vg">비건</span>{% endif %}</strong><span class="meta">{{ o.recipe.main_type }} · {{ o.recipe.dish_type }} · {{ o.recipe.cuisine }} · {{ o.recipe.cook_time }}분</span>
+<div class="bar"><span><i style="width:{{ o.rate }}%"></i></span><b>재료 일치 {{ o.rate }}%</b></div><span class="lack">{% if o.miss %}부족한 재료 <b>{{ o.miss|join:", " }}</b>{% else %}<em>부족한 재료 없음</em>{% endif %}</span><p class="ai"><b>AI 한마디</b> {{ o.note }}</p>
+<div class="row"><a class="btn p" href="{% url 'recipe:detail' o.recipe.id %}?{% ing_params ids %}">레시피 보기</a>{% if o.miss %}<form method="post" action="{% url 'recipe:add_missing' o.recipe.id %}" class="inline">{% csrf_token %}{% for i in ids %}<input type="hidden" name="ing" value="{{ i }}">{% endfor %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="btn">부족 재료 담기</button></form>{% endif %}{% for k in o.recipe.kits.all %}{% if k.serving_type == '1인분' %}<a class="btn" href="{% url 'shop:kit' k.id %}">밀키트로 사기</a>{% endif %}{% endfor %}</div></div></article>{% endfor %}</div>
+{% else %}<div class="empty">이 채소로 만들 수 있는 요리를 못 찾았어요. 채소를 더해 보세요.</div>{% endif %}
+<div class="row" style="margin-top:16px"><form method="post" action="{% url 'recipe:photo_to_fridge' %}" class="inline">{% csrf_token %}{% for i in ids %}<input type="hidden" name="ing" value="{{ i }}">{% endfor %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="btn">이 채소를 나의 냉장고에 저장</button></form><a class="btn" href="{% url 'recipe:recommend' %}?{% ing_params ids %}&run=1">더 많은 요리 보기</a></div></section>{% endif %}
+</main>
+{% endblock %}
+{% block script %}<script>
+(function () {
+  var f = document.getElementById('pfile'), d = document.getElementById('drop'), b = document.getElementById('upb'), t = document.getElementById('dropt');
+  if (!f) return;
+  function pick(file) { if (!file) return; t.textContent = file.name + ' — 사진 분석하기를 눌러 주세요'; b.disabled = false; }
+  f.addEventListener('change', function () { pick(f.files[0]); });
+  d.addEventListener('dragover', function (e) { e.preventDefault(); d.classList.add('over'); });
+  d.addEventListener('dragleave', function () { d.classList.remove('over'); });
+  d.addEventListener('drop', function (e) { e.preventDefault(); d.classList.remove('over'); f.files = e.dataTransfer.files; pick(f.files[0]); });
+  document.getElementById('upf').addEventListener('submit', function () { b.disabled = true; b.textContent = '야채칸을 살펴보는 중…'; });
+})();
+</script>{% endblock %}

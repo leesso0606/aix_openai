@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% load nahollo %}
+{% block title %}장바구니 · 나홀로요리{% endblock %}
+{% block body %}
+<main class="wrap"><p class="crumb">홈 › 장바구니</p><div class="ph"><h1>장바구니</h1><p>15,000원 이상이면 배송비 무료 (시연용 가상 기준)</p></div>
+{% if items %}<div class="cartw"><div class="scroll"><table class="tbl"><thead><tr><th scope="col">상품</th><th scope="col">수량</th><th scope="col" class="num">금액</th><th scope="col"><span class="sr">삭제</span></th></tr></thead><tbody>
+{% for i in items %}<tr><td><div class="ci">{% product_thumb i.product %}<span>{{ i.product.name }}<br><span class="meta">{{ i.product.category }} · {{ i.product.serving_type }}</span></span></div></td>
+<td><form method="post" action="{% url 'shop:cart_update' i.id %}" class="qty">{% csrf_token %}<button name="act" value="minus" aria-label="{{ i.product.name }} 하나 빼기">−</button><span>{{ i.quantity }}</span><button name="act" value="plus" aria-label="{{ i.product.name }} 하나 더">+</button></form></td>
+<td class="num">{{ i.subtotal|won }}</td><td><form method="post" action="{% url 'shop:cart_update' i.id %}">{% csrf_token %}<button class="btn sm" name="act" value="remove">삭제</button></form></td></tr>{% endfor %}
+</tbody></table></div>
+<aside class="sum"><div><span>상품 금액</span><b>{{ sub|won }}</b></div><div><span>배송비</span><b>{{ fee|won }}</b></div><div class="tot"><span>결제 예정</span><b>{{ total|won }}</b></div><a class="btn p lg full" href="{% url 'shop:order' %}">주문하기</a>
+<form method="post" action="{% url 'shop:cart_clear' %}" style="margin-top:8px">{% csrf_token %}<button class="btn full">비우기</button></form></aside></div>
+{% else %}<div class="empty">장바구니가 비었어요. <a href="{% url 'shop:list' %}" style="color:var(--tom)">1인분 장보기</a>에서 담아 보세요.</div>{% endif %}
+</main>
+{% endblock %}

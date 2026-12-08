@@ -1,0 +1,37 @@
+{% extends "base.html" %}{% load static nahollo %}
+{% block body %}
+<section class="hero" style="background-image:url('{% static hero.img %}')" aria-label="기획전 배너 {{ hero.n }} / 4">
+<div class="wrap hero-in"><span class="eyebrow">{{ hero.eyebrow }}</span><h1>{{ hero.title|highlight }}</h1><p>{{ hero.text }}</p>
+<div class="hero-c"><a class="btn" href="{% url hero.url %}">{{ hero.btn }}</a><a class="hbtn" href="?hero={{ hero.prev }}" aria-label="이전 배너" style="display:grid;place-items:center">‹</a><span>{{ hero.n }} / 4</span><a class="hbtn" href="?hero={{ hero.next }}" aria-label="다음 배너" style="display:grid;place-items:center">›</a></div></div></section>
+<main class="wrap">
+<a class="pcta" href="{% url 'recipe:photo' %}"><span class="pcta-ic" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="4"/></svg></span><span class="pcta-t"><b>냉장고 야채칸, 사진 한 장이면 오늘 저녁 2가지</b><span>사진을 올리면 AI가 채소를 알아보고 만들 수 있는 요리 2가지를 골라 드려요</span></span><span class="btn p">사진 올리기</span></a>
+<form class="fr" action="{% url 'recipe:recommend' %}" method="get" aria-labelledby="fr-h"><input type="hidden" name="run" value="1"><input type="hidden" name="save" value="1">
+<div class="fr-l"><h2 id="fr-h">냉장고 털기</h2><p>있는 재료를 고르면<br>만들 수 있는 요리를 찾아요</p></div>
+<div class="fr-r"><fieldset><legend class="meta">자주 찾는 재료</legend><div class="checks">{% for i in quick %}<label><input type="checkbox" name="ing" value="{{ i.id }}"> {{ i.name }}</label>{% endfor %}</div></fieldset>
+<div class="fr-b"><p>재료를 고르고 버튼을 눌러 주세요</p><div class="row"><button class="btn" formaction="{% url 'planner:planner' %}" name="make" value="1">남은 재료로 식단 짜기</button><button class="btn p">요리 찾기</button></div></div></div></form>
+
+<section class="sec"><div class="sh"><h2>오늘 뭐 해먹지?</h2><p>이번 주 많이 만든 요리</p><a class="more" href="{% url 'recipe:recommend' %}?run=1&sort=pop&tag=">더보기 ›</a></div>
+<div class="g6">{% for r in popular %}<a class="rc" href="{% url 'recipe:detail' r.id %}"><div class="rk">{% recipe_thumb r %}<b>{{ forloop.counter }}</b></div><strong>{{ r.name }} {% if r.is_vegan %}<span class="vg">비건</span>{% endif %}</strong><span class="meta">{{ r.cuisine }} · {{ r.cook_time }}분 · 1인분</span></a>{% endfor %}</div></section>
+
+{% if user.is_authenticated %}<section class="sec fy"><div class="sh"><h2>{{ user.name }} 님을 위한 추천</h2><p>{{ for_you_why }} 기준 · 최근 추천받은 요리는 빼고 골랐어요</p><a class="more" href="{% url 'member:mypage' %}?tab=pref">선호 설정 ›</a></div>
+<div class="fyg">{% for r in for_you %}<a class="fyc" href="{% url 'recipe:detail' r.id %}">{% recipe_thumb r %}<span><strong>{{ r.name }}</strong><span class="meta">{{ r.main_type }} · {{ r.cuisine }} · {{ r.cook_time }}분</span></span></a>{% endfor %}</div></section>
+{% else %}<section class="sec fy"><div class="sh"><h2>나를 위한 추천</h2><p>로그인하면 선호 설정과 추천 기록으로 골라 드려요</p></div><div class="fy-empty"><span>선호하는 요리 분류 · 인분 · 안 먹는 재료를 저장하면 메인에서 바로 맞춤 요리를 보여줘요.</span><a class="btn" href="{% url 'member:login' %}">로그인</a></div></section>{% endif %}
+
+<section class="sec cats"><h2>재료별로 찾기</h2><div class="cgrid">{% for t in main_types %}<a href="{% url 'recipe:recommend' %}?main={{ t|urlencode }}&run=1&tag=" class="cgl">{{ t }}요리</a>{% endfor %}{% for t in dish_quick %}<a href="{% url 'recipe:recommend' %}?dish={{ t|urlencode }}&run=1&tag=" class="cgl">{{ t }}</a>{% endfor %}</div></section>
+
+<section class="sec"><div class="sh"><h2>딱 한 번 먹을 만큼</h2><p>대파 한 단 대신 1회분</p><div class="seg" style="margin-left:auto" role="group" aria-label="인분"><a class="{% if mserv == '1인분' %}on{% endif %}" href="?mserv=1인분">1인분</a><a class="{% if mserv == '2인분' %}on{% endif %}" href="?mserv=2인분">2인분</a><a class="{% if mserv == '3~4인분' %}on{% endif %}" href="?mserv=3~4인분">3~4인분</a></div></div>
+<div class="g5">{% for p in products %}{% include "shop/_card.html" %}{% endfor %}</div></section>
+
+<section class="sec"><div class="sh"><h2>오늘의 밀키트</h2><p>손질된 재료와 레시피 카드가 한 봉지에</p><a class="more" href="{% url 'shop:list' %}?type=kit">밀키트 전체 ›</a></div>
+<div class="g6">{% for p in kits %}{% include "shop/_card.html" %}{% endfor %}</div></section>
+
+<section class="sec ssn"><div class="ssn-l"><span class="eyebrow">제철 재료 기획전</span><h2>{{ season.title }}</h2><p>{{ season.text }}</p><div class="ssn-i">{% for i in season.ings %}<a class="chipb" href="{% url 'recipe:recommend' %}?ing={{ i.id }}&run=1">{{ i.name }}</a>{% endfor %}</div></div>
+<div class="ssn-r">{% for r in season.recipe_list %}<a class="rc" href="{% url 'recipe:detail' r.id %}">{% recipe_thumb r %}<strong>{{ r.name }}</strong><span class="meta">{{ r.cook_time }}분</span></a>{% endfor %}</div></section>
+
+<section class="sec"><div class="sh"><h2>사용후기</h2><p>나홀로요리로 만든 한 끼</p><a class="more" href="{% url 'board:community' %}">후기 더보기 ›</a></div>
+<div class="rvg">{% for v in reviews %}<a class="rvc" href="{% url 'recipe:detail' v.recipe.id %}">{% if v.image %}<span class="pic th"><img src="{{ v.image.url }}" alt=""></span>{% else %}{% recipe_thumb v.recipe %}{% endif %}<span class="rvb"><b class="st">{{ v.stars }}</b><strong>{{ v.title }}{% if v.is_sample %} <span class="smp">예시</span>{% endif %}</strong><span class="rvt">{{ v.content }}</span><span class="meta">{{ v.member.name }} · {{ v.recipe.name }}</span></span></a>{% empty %}<div class="empty">아직 후기가 없어요.</div>{% endfor %}</div>
+<p class="note" style="margin-top:10px">'예시' 표시가 있는 후기는 시연용으로 만든 예시 후기예요.</p></section>
+
+<section class="sec duo"><a href="{% url 'planner:planner' %}" class="ban y"><div><span>식단 플래너</span><strong>월요일에 남은 애호박,<br>수요일에 써요</strong><em>일주일 식단 짜기 ›</em></div></a><a href="{% url 'recipe:guide' %}" class="ban g"><div><span>보관 가이드</span><strong>우유 뜯고 며칠까지<br>먹어도 될까?</strong><em>재료별 보관법 보기 ›</em></div></a></section>
+</main>
+{% endblock %}

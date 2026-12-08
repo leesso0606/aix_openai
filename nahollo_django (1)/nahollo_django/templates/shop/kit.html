@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% load nahollo %}
+{% block title %}{{ k.name }} · 나홀로요리{% endblock %}
+{% block body %}
+<main class="wrap"><p class="crumb">홈 › 1인분 장보기 › 밀키트 › {{ r.name }}</p>
+<section class="rtop">{% recipe_thumb r "hero-th" %}<div class="rinfo"><span class="meta">밀키트 · {{ r.main_type }}요리 · {{ r.cuisine }}</span><h1>{{ r.name }} 밀키트 {% if k.is_vegan %}<span class="vg">비건</span>{% endif %}</h1><p>{{ r.description }}</p>
+<dl class="kv"><div><dt>가격</dt><dd>{{ k.price|won }}</dd></div><div><dt>조리시간</dt><dd>{{ r.cook_time }}분</dd></div><div><dt>구성</dt><dd>재료 {{ rows|length }}가지</dd></div></dl>
+<div class="rowc"><b style="font-size:14px">인분</b><div class="seg">{% for o in options %}<a class="{% if o.id == k.id %}on{% endif %}" href="{% url 'shop:kit' o.id %}">{{ o.serving_type }}</a>{% endfor %}</div>{% for o in options %}{% if o.id != k.id %}<span class="meta">{{ o.serving_type }} {{ o.price|won }}</span>{% endif %}{% endfor %}</div>
+<div class="row2"><form method="post" action="{% url 'shop:cart_add' %}">{% csrf_token %}<input type="hidden" name="product" value="{{ k.id }}"><input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="btn p lg full">장바구니 담기</button></form><a class="btn d lg" href="{% url 'recipe:detail' r.id %}">레시피 보기</a></div></div></section>
+<section class="sec" aria-labelledby="kin-h"><h2 id="kin-h" style="font-size:20px;font-weight:900;margin-bottom:12px">들어 있는 재료 <span class="meta">{{ k.serving_type }}</span></h2>
+<div class="scroll"><table class="tbl"><thead><tr><th scope="col">재료</th><th scope="col">양</th><th scope="col">손질</th></tr></thead><tbody>{% for x in rows %}<tr><td>{{ x.name }}</td><td>{{ x.amount }}</td><td class="meta">{{ x.prep }}</td></tr>{% endfor %}</tbody></table></div>
+<p class="note" style="margin-top:10px">집에 있는 기본 양념({{ pantry|join:", "|default:"없음" }})은 빠져 있어요.</p></section>
+</main>
+{% endblock %}

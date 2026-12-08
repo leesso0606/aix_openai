@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% load nahollo %}
+{% block title %}{{ r.name }} · 나홀로요리{% endblock %}
+{% block body %}
+<main class="wrap"><p class="crumb">홈 › 메뉴추천 AI › {{ r.name }}</p><p><a href="javascript:history.back()" class="meta">← 추천 결과로</a></p>
+<section class="rtop">{% recipe_thumb r "hero-th" %}<div class="rinfo">
+<span class="meta">{{ r.main_type }}요리 · {{ r.dish_type }} · {{ r.cuisine }}{% for t in r.tag_list %} · <span style="color:var(--tom)">{{ t }}</span>{% endfor %}</span>
+<h1>{{ r.name }} {% if r.is_vegan %}<span class="vg">비건</span>{% endif %}</h1><p>{{ r.description }}</p>
+<dl class="kv"><div><dt>조리시간</dt><dd>{{ r.cook_time }}분</dd></div><div><dt>난이도</dt><dd>{{ r.difficulty }}</dd></div><div><dt>칼로리(1인분)</dt><dd>{{ r.calorie }}kcal</dd></div></dl>
+<div class="rowc"><b style="font-size:14px">인분</b><div class="seg">{% for v, t in servings %}<a class="{% if serv == v %}on{% endif %}" href="?serv={{ v }}&{% ing_params chip_ids %}">{{ t }}</a>{% endfor %}</div><span class="meta">고르면 재료 양이 바뀌어요</span></div>
+<div class="row2"><form method="post" action="{% url 'recipe:wish' r.id %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="btn lg full" aria-pressed="{% if wished %}true{% else %}false{% endif %}">{% if wished %}♥ 찜함{% else %}♡ 찜하기{% endif %}</button></form>
+<form method="post" action="{% url 'recipe:to_plan' r.id %}" class="row" style="flex-wrap:nowrap">{% csrf_token %}<input type="hidden" name="serv" value="{{ serv }}"><label class="sr" for="day">요일</label><select id="day" name="day" style="min-height:52px">{% for d in days %}<option>{{ d }}</option>{% endfor %}</select><button class="btn d lg" style="flex:1">식단에 추가</button></form></div>
+{% if kit %}<a class="kitb" href="{% url 'shop:kit' kit.id %}"><span><b>밀키트로 한 번에 사기</b><span class="meta">손질된 재료 + 레시피 카드 · 1인분 {{ kit.price|won }}부터</span></span><span aria-hidden="true">›</span></a>{% endif %}
+</div></section>
+
+<div class="rbody"><section aria-labelledby="ing-h"><h2 id="ing-h">재료 <span class="meta">{{ serv_label }}</span></h2>
+<table class="tbl"><thead><tr><th scope="col">재료</th><th scope="col">양</th><th scope="col">내 냉장고</th></tr></thead><tbody>
+{% for row in rows %}<tr><td>{{ row.name }}{% if row.main %} <span class="meta">핵심</span>{% endif %}</td><td>{{ row.amount }}</td><td>{% if row.state == 'pantry' %}<span class="meta">기본 양념</span>{% elif row.state == 'have' %}<b style="color:var(--grn)">있음</b>{% else %}<b style="color:var(--tom)">없음</b>{% endif %}</td></tr>{% endfor %}
+</tbody></table>
+<form method="post" action="{% url 'recipe:add_missing' r.id %}" style="margin-top:14px">{% csrf_token %}<input type="hidden" name="serv" value="{{ serv }}">{% for i in chip_ids %}<input type="hidden" name="ing" value="{{ i }}">{% endfor %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+<button class="btn p lg full" {% if not miss_count %}disabled{% endif %}>{% if miss_count %}없는 재료 {{ miss_count }}개 장바구니 담기{% else %}모든 재료가 있어요{% endif %}</button></form>
+<p class="note">있음/없음은 메뉴추천 AI에 넣은 재료{% if user.is_authenticated %}와 나의 냉장고{% endif %} 기준이에요.</p></section>
+<section aria-labelledby="st-h"><h2 id="st-h">만드는 법</h2><ol class="steps">{% for s in r.steps.all %}<li><b>{{ s.step_no|stringformat:"02d" }}</b><span>{{ s.content }}</span></li>{% endfor %}</ol></section></div>
+
+<section class="sec"><div class="sh"><h2>같이 사면 좋은 재료</h2><p>이 요리의 핵심 재료와 자주 같이 쓰는 재료</p></div><div class="g5">{% for p in pair %}{% include "shop/_card.html" %}{% endfor %}</div></section>
+<section class="sec"><div class="sh"><h2>요리 후기 <span class="meta">{{ reviews|length }}</span></h2><a class="more" href="{% url 'board:community' %}">후기 쓰기 ›</a></div>
+{% for v in reviews %}<div class="rv"><b>{{ v.stars }}</b> {{ v.title }}{% if v.is_sample %} <span class="smp">예시</span>{% endif %} <span class="meta">· {{ v.member.name }} · {{ v.created_at|date:"Y-m-d" }}</span><p>{{ v.content }}</p></div>{% empty %}<div class="empty">아직 후기가 없어요.</div>{% endfor %}</section>
+</main>
+{% endblock %}

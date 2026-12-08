@@ -1,0 +1,206 @@
+{% extends 'cook/base.html' %}
+{% load humanize %}
+{% block title %}냉장고 재료로 찾기 | 나홀로쿡{% endblock %}
+{% comment %}
+  요리추천 페이지 (/recommend/)
+   왼쪽 : 사진 업로드 / 재료 직접 입력
+   오른쪽 : 인식된 재료 (눌러서 빼기 · 추가) → 추천 요리 2가지 → 부족 재료 담기 · 밀키트
+   추천 계산 : views.py 의 recommend_recipes
+{% endcomment %}
+{% block content %}
+<style>
+  /* 검색 기록을 게시판처럼 번호, 사진, 요리 정보, 일치율 순서로 배치합니다. */
+  .history-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid #ddd; }
+  .history-row {
+    display: grid;
+    grid-template-columns: 2rem 5rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid #ddd;
+  }
+  .history-thumb { width: 5rem; height: 4rem; object-fit: cover; border-radius: .25rem; }
+  .history-meta, .history-no { color: #555; font-size: .875rem; }
+  .history-rates { text-align: right; }
+  .history-row h3, .history-rates p { margin: 0; }
+  .history-back { margin-top: 1rem; }
+  @media (max-width: 540px) {
+    .history-row { grid-template-columns: 1.5rem 5rem minmax(0, 1fr); gap: .5rem; }
+    .history-rates { grid-column: 3; text-align: left; }
+  }
+</style>
+<div class="wrap page">
+  <h1 class="page-title">냉장고 재료로 찾기</h1>
+  <p class="page-desc">냉장고 안 식재료 사진을 올리거나 가진 재료를 입력하면, 가장 잘 맞는 요리 두 가지를 보여 드립니다.</p>
+
+  {# 검색 기록 상세 화면에서는 사진 업로드와 재료 직접 입력 영역을 숨깁니다. #}
+  <div{% if not history %} class="rec-layout"{% endif %}>
+    {% if not history %}
+    <aside class="rec-side">
+      <form class="box" action="{% url 'cook:recommend' %}" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <p class="box-title">사진으로 찾기</p>
+        <label class="drop drop-sm" id="drop">
+          <input type="file" name="photo" accept=".jpg,.jpeg,.png,.webp" id="photoInput" hidden>
+          <span class="drop-empty">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+            사진 선택<small>JPG, PNG, WEBP</small>
+          </span>
+          <img class="drop-preview" id="preview" alt="">
+        </label>
+        <button class="btn btn-main btn-block" id="uploadBtn" disabled>재료 분석하기</button>
+      </form>
+
+      {# 직접 입력한 재료도 POST로 보내 검색 기록에 추가합니다. #}
+      <form class="box" action="{% url 'cook:recommend' %}" method="post">
+        {% csrf_token %}
+        <p class="box-title">재료 직접 입력</p>
+        <input class="inp" name="have" value="{{ have_text|default:'' }}" placeholder="양파, 계란, 두부">
+        <button class="btn btn-dark btn-block">찾기</button>
+        <p class="hint">쉼표나 띄어쓰기로 구분해 주세요.</p>
+      </form>
+    </aside>
+    {% endif %}
+
+    <div class="rec-main">
+      {# 사진 분석 직후에는 재료가 0개여도 추가할 수 있도록 재료 편집 영역을 보여 줍니다. #}
+      {% if have or editor_history or pending_photo%}
+      <div class="box found">
+        {% if photo %}<img src="{{ photo.image.url }}" class="found-img" alt="올린 사진">{% endif %}
+        <div class="found-body">
+          <p class="box-title">{% if photo %}사진에서 찾은 재료{% else %}입력한 재료{% endif %} {{ have|length }}개</p>
+          {% if note %}<p class="note {{ mode }}">{{ note }}</p>{% endif %}
+          <form id="haveForm" action="{% url 'cook:recommend' %}" method="post">
+            {% csrf_token %}
+            <input type="hidden" name="have" id="haveInput" value="{{ have_text }}">
+            {# 이전 기록에서 다시 찾으면 기록 번호를, 방금 분석한 사진을 사용하면 그 표시를 함께 보냅니다. #}
+            {% if editor_history %}<input type="hidden" name="history" value="{{ editor_history.pk }}">{% endif %}
+            {% if pending_photo %}
+              <input type="hidden" name="use_pending_photo" value="1">
+            {% endif %}
+            <div class="tags" id="haveChips">
+              {% for h in have %}<button type="button" class="tag on" data-name="{{ h }}">{{ h }}<i>×</i></button>{% endfor %}
+            </div>
+            <details class="add-more">
+              <summary>재료 추가 · 수정</summary>
+              <div class="tags" id="addChips">
+                {% for w in words %}{% if w not in have %}<button type="button" class="tag" data-name="{{ w }}">{{ w }}</button>{% endif %}{% endfor %}
+              </div>
+            </details>
+            <button class="btn btn-line btn-sm">이 재료로 다시 찾기</button>
+          </form>
+        </div>
+      </div>
+      {% endif %}
+
+      {# 기록 상세 화면에서는 저장 당시의 추천 결과를 보여 줍니다. #}
+      {% if show_results %}
+      <h2 class="res-head">추천 요리</h2>
+      {% for s in results %}
+      <article class="res">
+        {% if s.recipe %}
+        <a class="res-thumb thumb" href="{% url 'cook:recipe_detail' s.recipe.pk %}">{% include 'cook/_thumb.html' with obj=s.recipe %}</a>
+        {% endif %}
+        <div class="res-body">
+          <div class="res-top">
+            <div>
+              <span class="res-no">추천 {{ forloop.counter }}</span>
+              <h3>{% if s.recipe %}<a href="{% url 'cook:recipe_detail' s.recipe.pk %}">{% endif %}{% firstof s.name s.recipe.name %}{% if s.recipe %}</a>{% endif %}</h3>
+              <p class="res-sum">{% if history %}{{ s.summary }}{% else %}{{ s.recipe.summary }}{% endif %}</p>
+            </div>
+            <p class="res-rate">재료 일치 <b>{{ s.rate }}%</b></p>
+          </div>
+          <dl class="res-info">
+            <dt>조리 시간</dt><dd>{% if history %}{{ s.minutes }}{% else %}{{ s.recipe.minutes }}{% endif %}분</dd>
+            <dt>칼로리</dt><dd>{% if history %}{{ s.kcal }}{% else %}{{ s.recipe.kcal }}{% endif %}kcal (1인분)</dd>
+            <dt>있는 재료</dt><dd>{{ s.match|join:", " }}</dd>
+            <dt>필요한 재료</dt><dd{% if s.missing %} class="need"{% endif %}>{% if s.missing %}{{ s.missing|join:", " }}{% else %}없음 — 지금 바로 만들 수 있어요{% endif %}</dd>
+          </dl>
+          <div class="res-btns">
+            {% if s.recipe %}<a class="btn btn-dark btn-sm" href="{% url 'cook:recipe_detail' s.recipe.pk %}">만드는 법 보기</a>{% endif %}
+            {% if s.buyable %}
+            <form method="post" action="{% url 'cook:cart_add_missing' %}">{% csrf_token %}
+              {% for p in s.buyable %}<input type="hidden" name="product" value="{{ p.pk }}">{% endfor %}
+              <button class="btn btn-main btn-sm">필요한 재료 {{ s.buyable|length }}개 담기</button>
+            </form>
+            {% endif %}
+            {% if s.mealkit %}
+            <form method="post" action="{% url 'cook:cart_add' %}">{% csrf_token %}
+              <input type="hidden" name="product" value="{{ s.mealkit.pk }}">
+              <button class="btn btn-line btn-sm">밀키트 담기 ({{ s.mealkit.price|intcomma }}원)</button>
+            </form>
+            {% endif %}
+          </div>
+        </div>
+      </article>
+      {% empty %}
+      <div class="box empty">맞는 요리를 찾지 못했습니다. 재료를 하나 더 추가해 보거나 <a href="{% url 'cook:mealkit' %}">밀키트</a>를 둘러보세요.</div>
+      {% endfor %}
+      <div class="history-back">
+        <a class="btn btn-line btn-sm" href="{% url 'cook:recommend' %}">목록</a>
+      </div>
+
+      {% else %}
+      {# 누적 검색 기록을 한 줄씩 표시하고, 각 줄에서 해당 기록의 상세 화면으로 이동합니다. #}
+      <section aria-labelledby="history-heading">
+        <h2 class="res-head" id="history-heading">추천 요리 검색 기록</h2>
+        {% if histories %}
+        <ol class="history-list">
+          {% for history in histories %}
+          <li>
+            <a class="history-row" href="{% url 'cook:recommend_detail' history.pk %}">
+              <span class="history-no">{{ forloop.counter }}</span>
+              {% if history.photo and history.photo.image %}
+              <img class="history-thumb" src="{{ history.photo.image.url }}" alt="검색에 사용한 냉장고 사진" loading="lazy">
+              {% else %}
+              <span class="history-meta">사진 없음</span>
+              {% endif %}
+              <div>
+                <h3>{{ history.ingredients|join:", " }}</h3>
+                {% for result in history.results %}
+                <p class="history-meta">{{ result.name }}</p>
+                {% empty %}
+                <p class="history-meta">추천 요리 없음</p>
+                {% endfor %}
+                {% if history.results %}
+                <p class="history-meta">{% for result in history.results %}{{ result.category }}{% if not forloop.last %} · {% endif %}{% endfor %}</p>
+                {% endif %}
+              </div>
+              <div class="history-rates">
+                {% if history.results %}
+                <span class="history-meta">일치율</span>
+                {% for result in history.results %}
+                <p><strong>{{ result.rate }}%</strong></p>
+                {% endfor %}
+                {% endif %}
+              </div>
+            </a>
+          </li>
+          {% endfor %}
+        </ol>
+        {% else %}
+        <p class="box empty">아직 저장된 검색 기록이 없습니다.</p>
+        {% endif %}
+      </section>
+      {# 검색 기록 목록 아래에 추천 기준과 예시 검색 버튼을 배치합니다. #}
+      <div class="box how"style="margin-top: 24px;">
+        <p class="box-title">추천 기준</p>
+        <ul>
+          <li>레시피의 주재료 가운데 가지고 있는 재료의 비율(일치율)이 높은 순서로 두 가지를 보여 줍니다.</li>
+          <li>일치율이 같으면 조리 시간이 짧은 요리가 먼저 나옵니다.</li>
+          <li>소금, 간장, 식용유 같은 기본 양념은 집에 있다고 보고 계산에서 뺍니다.</li>
+          <li>사진에서 잘못 인식된 재료는 눌러서 빼고, 빠진 재료는 추가할 수 있습니다.</li>
+        </ul>
+        <form class="ex" action="{% url 'cook:recommend' %}" method="post">
+          {% csrf_token %}
+          예시로 찾아보기
+          <button class="btn btn-line btn-sm" name="have" value="애호박,두부,양파">애호박 · 두부 · 양파</button>
+          <button class="btn btn-line btn-sm" name="have" value="계란,토마토,대파">계란 · 토마토 · 대파</button>
+          <button class="btn btn-line btn-sm" name="have" value="김치,밥,계란">김치 · 밥 · 계란</button>
+        </form>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

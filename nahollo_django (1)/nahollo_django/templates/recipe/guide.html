@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}보관 가이드 · 나홀로요리{% endblock %}
+{% block body %}
+<main class="wrap"><p class="crumb">홈 › 보관 가이드</p><div class="ph"><h1>식재료 보관 가이드</h1><p>이 재료, 얼마나 두고 먹을 수 있을까?</p></div>
+<p class="notice">일반적인 기준을 예시로 보여줘요. 제품마다 다르니 포장에 적힌 <b>소비기한</b>을 먼저 확인하세요.</p>
+<div class="gbar"><nav class="tabs" aria-label="재료 분류">{% for c in cats %}<a class="{% if cat == c %}on{% endif %}" href="?cat={{ c|urlencode }}">{{ c }}</a>{% endfor %}</nav>
+<form class="sq" method="get"><input type="hidden" name="cat" value="{{ cat }}"><label for="gq" class="sr">재료 검색</label><input id="gq" name="q" type="search" placeholder="재료 이름" value="{{ q }}"><button class="btn sm d">검색</button></form></div>
+{% if items %}<div class="scroll"><table class="tbl"><thead><tr><th scope="col">재료</th><th scope="col">보관 방법</th><th scope="col">일반적인 기간</th><th scope="col">보관 팁</th><th scope="col"><span class="sr">관련 요리</span></th></tr></thead><tbody>
+{% for i in items %}<tr><td><b>{{ i.name }}</b></td><td>{{ i.storage_method }}</td><td style="white-space:nowrap">{{ i.storage_period }}</td><td style="color:#555">{{ i.storage_tip|default:"-" }}</td><td>{% if not i.is_pantry %}<a class="lk" href="{% url 'recipe:recommend' %}?ing={{ i.id }}&run=1&save=1">이 재료로 요리 ›</a>{% endif %}</td></tr>{% endfor %}
+</tbody></table></div>{% else %}<div class="empty">찾는 재료가 없어요.</div>{% endif %}
+<p class="note" style="margin-top:12px">기간은 시연용 가상 데이터예요. 실제 서비스에서는 공신력 있는 자료로 채워요.</p></main>
+{% endblock %}

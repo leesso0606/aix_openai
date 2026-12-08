@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}회원가입 · 나홀로요리{% endblock %}
+{% block body %}
+<main class="wrap narrow"><p class="crumb">홈 › 회원가입</p><div class="ph"><h1>회원가입</h1></div>
+<form method="post" class="form">{% csrf_token %}
+<label class="f">이름<input type="text" name="name" required value="{{ form.name }}"></label>
+<label class="f">아이디<input type="text" name="username" required autocomplete="username" value="{{ form.username }}"></label>
+<label class="f">이메일<input type="email" name="email" value="{{ form.email }}" style="min-height:44px;border:1px solid var(--line2);padding:0 12px;font-size:16px"></label>
+<label class="f">비밀번호<input type="password" name="password" required autocomplete="new-password"></label>
+<label class="f">비밀번호 확인<input type="password" name="password2" required autocomplete="new-password"></label>
+{% if error %}<p class="err">{{ error }}</p>{% endif %}
+<button class="btn p lg full">가입하기</button></form>
+<p style="text-align:center;margin-top:18px">이미 회원이세요? <a class="lk" href="{% url 'member:login' %}">로그인</a></p></main>
+{% endblock %}

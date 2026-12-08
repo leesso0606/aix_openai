@@ -1,0 +1,43 @@
+{% extends "base.html" %}{% load nahollo %}
+{% block title %}마이페이지 · 나홀로요리{% endblock %}
+{% block body %}
+<main class="wrap"><p class="crumb">홈 › 마이페이지</p>
+<div class="my"><aside><h2>마이페이지</h2><nav aria-label="마이페이지 메뉴">{% for k, t in tabs %}<a class="{% if tab == k %}on{% endif %}" href="?tab={{ k }}">{{ t }}<span>›</span></a>{% endfor %}</nav></aside>
+<section><div class="mys"><div><b style="font-size:20px">{{ user.name }}</b> 님<p class="meta" style="margin:4px 0 0">선호 · {{ serv_label }} · {{ user.pref_main }} · 안 먹는 재료 {{ user.dislike|default:"없음" }}</p></div>
+<div class="cnt"><div>추천받은 요리<b>{{ counts.history }}</b></div><div>찜한 레시피<b>{{ counts.wish }}</b></div><div>주문<b>{{ counts.orders }}</b></div></div></div>
+<div style="margin-top:32px">
+
+{% if tab == 'history' %}
+<div class="sh"><h1 style="font-size:24px;font-weight:900">추천받은 요리</h1><div class="seg" style="margin-left:auto">{% for v, t in periods %}<a class="{% if period == v %}on{% endif %}" href="?tab=history&p={{ v }}">{{ t }}</a>{% endfor %}</div></div>
+{% if histories %}<div class="scroll"><table class="tbl"><thead><tr><th scope="col">날짜</th><th scope="col">요리</th><th scope="col">추천 방식</th><th scope="col">일치율</th><th scope="col">관리</th></tr></thead><tbody>
+{% for h in histories %}<tr><td class="meta">{{ h.created_at|date:"m.d" }}</td><td><a href="{% url 'recipe:detail' h.recipe.id %}" class="hr">{% recipe_thumb h.recipe "mini" %}<b>{{ h.recipe.name }}</b></a></td><td style="font-size:14px;color:#555">{{ h.recommend_type }}{% if h.input_ingredients %} · {{ h.input_ingredients }}{% endif %}</td><td>{{ h.match_rate }}%</td>
+<td><div class="row"><a class="btn sm" href="{% url 'recipe:detail' h.recipe.id %}">레시피</a><form method="post" action="{% url 'recipe:wish' h.recipe.id %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="btn sm">{% if h.recipe.id in wished %}♥ 찜함{% else %}♡ 찜{% endif %}</button></form></div></td></tr>{% endfor %}
+</tbody></table></div>{% else %}<div class="empty">아직 추천 기록이 없어요. <a href="{% url 'recipe:recommend' %}" style="color:var(--tom)">메뉴추천 AI</a>에서 추천받아 보세요.</div>{% endif %}
+
+{% elif tab == 'wish' %}
+<h1 class="mh">찜한 레시피</h1>{% if wishes %}<div class="g4">{% for w in wishes %}<div class="rc"><a href="{% url 'recipe:detail' w.recipe.id %}">{% recipe_thumb w.recipe %}<strong>{{ w.recipe.name }}</strong></a><form method="post" action="{% url 'recipe:wish' w.recipe.id %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="btn sm">찜 해제</button></form></div>{% endfor %}</div>{% else %}<div class="empty">찜한 레시피가 없어요.</div>{% endif %}
+
+{% elif tab == 'fridge' %}
+<h1 class="mh">나의 냉장고</h1><p class="meta">여기 저장한 재료는 메뉴추천 AI의 '나의 냉장고 불러오기'와 레시피의 있음/없음에 쓰여요.</p>
+<div class="chips" style="margin-top:14px">{% for f in fridge %}<form method="post" class="inline">{% csrf_token %}<input type="hidden" name="act" value="fridge_remove"><input type="hidden" name="ingredient" value="{{ f.ingredient_id }}"><span class="chip">{{ f.ingredient.name }}<button aria-label="{{ f.ingredient.name }} 빼기">×</button></span></form>{% endfor %}
+<form method="post" class="chipf">{% csrf_token %}<input type="hidden" name="act" value="fridge_add"><label for="frIn" class="sr">냉장고 재료 추가</label><input id="frIn" name="names" list="ingList3" type="text" placeholder="재료 입력 후 Enter (쉼표로 여러 개)" autocomplete="off"></form><datalist id="ingList3">{% for i in all_ings %}<option value="{{ i.name }}">{% endfor %}</datalist></div>
+
+{% elif tab == 'orders' %}
+<h1 class="mh">주문내역</h1>{% for o in orders %}<div class="od"><div class="rowb"><b>주문번호 {{ o.id }}</b><span class="meta">{{ o.ordered_at|date:"Y-m-d H:i" }}</span></div><p>{% for i in o.items.all %}{{ i.product.name }} ×{{ i.quantity }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+<div class="rowb"><span class="stp">{% for s in statuses %}<span class="{% if s == o.status %}on{% endif %}">{{ s }}</span>{% if not forloop.last %}<i>→</i>{% endif %}{% endfor %}</span><span><b>{{ o.total_price|won }}</b>{% if o.status != '배송완료' %} <form method="post" class="inline">{% csrf_token %}<input type="hidden" name="act" value="next_ship"><input type="hidden" name="order" value="{{ o.id }}"><button class="btn sm">다음 단계 (시연)</button></form>{% endif %}</span></div></div>{% empty %}<div class="empty">주문내역이 없어요.</div>{% endfor %}
+
+{% elif tab == 'pref' %}
+<h1 class="mh">선호 설정</h1><form method="post" class="form">{% csrf_token %}<input type="hidden" name="act" value="pref">
+<label class="f">선호 요리 분류<select name="pref_main">{% for t in main_types %}<option {% if user.pref_main == t %}selected{% endif %}>{{ t }}</option>{% endfor %}</select></label>
+<label class="f">기본 인분<select name="pref_serving">{% for v, t in servings %}<option value="{{ v }}" {% if user.pref_serving == v %}selected{% endif %}>{{ t }}</option>{% endfor %}</select></label>
+<label class="f">안 먹는 재료 (쉼표로 구분)<input type="text" name="dislike" value="{{ user.dislike }}" placeholder="예: 오이, 셀러리"></label>
+<button class="btn p lg">저장</button><p class="note">저장하면 메뉴추천 AI 조건이 처음부터 이 값으로 선택되고, 안 먹는 재료가 든 요리는 추천에서 빠져요.</p></form>
+
+{% else %}
+<h1 class="mh">회원정보 수정</h1><form method="post" class="form">{% csrf_token %}<input type="hidden" name="act" value="profile">
+<label class="f">아이디<input type="text" value="{{ user.username }}" disabled></label><label class="f">이름<input type="text" name="name" required value="{{ user.name }}"></label>
+<label class="f">연락처<input type="text" name="phone" value="{{ user.phone }}"></label><label class="f">배송지<input type="text" name="address" value="{{ user.address }}"></label><button class="btn p lg">저장</button></form>
+<form method="post" style="margin-top:28px" onsubmit="return confirm('정말 탈퇴할까요?')">{% csrf_token %}<input type="hidden" name="act" value="withdraw"><button class="btn">회원탈퇴</button></form>
+{% endif %}
+</div></section></div></main>
+{% endblock %}

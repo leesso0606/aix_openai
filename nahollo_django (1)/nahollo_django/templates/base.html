@@ -1,0 +1,37 @@
+{% load static nahollo %}<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}나홀로요리{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<link rel="stylesheet" href="{% static 'css/pages.css' %}">
+</head>
+<body>
+{% with ns=request.resolver_match.namespace un=request.resolver_match.url_name %}
+<div class="top"><div class="wrap"><span>오후 8시 전 주문 시 <b>내일 아침 도착</b> <span class="note">· 시연용 가상 서비스</span></span>
+<nav aria-label="회원 메뉴">{% if user.is_authenticated %}<span>{{ user.name }} 님</span><a href="{% url 'member:logout' %}">로그아웃</a>{% if user.is_staff %}<a href="/admin/">관리자</a>{% endif %}{% else %}<a href="{% url 'member:login' %}">로그인</a><a href="{% url 'member:signup' %}">회원가입</a>{% endif %}<a href="{% url 'board:support' %}">고객센터</a></nav></div></div>
+<header class="wrap hd">
+<a class="logo" href="{% url 'index' %}"><b>나홀로요리</b><span>1인 키친마켓</span></a>
+<form class="search" action="{% url 'recipe:recommend' %}" method="get" role="search"><input type="hidden" name="run" value="1"><input type="hidden" name="save" value="1"><label for="hdq" class="sr">재료로 요리 찾기</label><input id="hdq" name="add" type="search" placeholder="냉장고에 있는 재료를 쉼표로 입력해 보세요 (예: 계란, 양파)" autocomplete="off"><button type="submit" aria-label="검색"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button></form>
+<div class="icons"><a href="{% url 'member:mypage' %}" aria-label="마이페이지"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a><a href="{% url 'shop:cart' %}" aria-label="장바구니 {{ cart_count }}개"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 4h2l2.4 11h11L21 7H6.2"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>{% if cart_count %}<span class="badge">{{ cart_count }}</span>{% endif %}</a></div>
+</header>
+<nav class="gnb" aria-label="주 메뉴"><div class="wrap">
+<a href="{% url 'recipe:recommend' %}" class="{% if un == 'recommend' or un == 'detail' %}on{% endif %}">메뉴추천 AI</a>
+<a href="{% url 'recipe:photo' %}" class="{% if un == 'photo' or un == 'photo_result' %}on{% endif %}">냉장고 사진 추천</a>
+<a href="{% url 'shop:list' %}" class="{% if ns == 'shop' %}on{% endif %}">1인분 장보기</a>
+<a href="{% url 'planner:planner' %}" class="{% if ns == 'planner' %}on{% endif %}">식단 플래너</a>
+<a href="{% url 'recipe:guide' %}" class="{% if un == 'guide' %}on{% endif %}">보관 가이드</a>
+<a href="{% url 'board:community' %}" class="{% if un == 'community' %}on{% endif %}">커뮤니티</a>
+<a href="{% url 'board:support' %}" class="{% if un == 'support' %}on{% endif %}">고객센터</a>
+</div></nav>
+{% endwith %}
+{% block body %}{% endblock %}
+<footer class="foot"><div class="wrap"><div><b style="font-size:15px">고객센터 0000-0000</b><br>평일 10:00 – 18:00 · 1:1 문의</div><div>이용약관 · <b>개인정보처리방침</b> · 공지사항 · FAQ<br>시연용 가상 서비스 — 레시피 · 상품 · 가격 · 보관 기간은 모두 가상 데이터예요</div></div></footer>
+{% if messages %}<div class="toast on" id="toast" role="status">{% for m in messages %}{{ m }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</div>
+<script>setTimeout(function(){document.getElementById('toast').classList.remove('on')},2600)</script>{% endif %}
+{% block script %}{% endblock %}
+</body>
+</html>

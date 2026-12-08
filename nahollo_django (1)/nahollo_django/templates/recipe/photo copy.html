@@ -1,0 +1,44 @@
+{% extends "base.html" %}{% load static nahollo %}
+{% block title %}냉장고 사진 추천 · 나홀로요리{% endblock %}
+{% block body %}
+<main class="wrap"><p class="crumb">홈 › 메뉴추천 AI › 냉장고 사진 추천</p>
+<div class="ph"><h1>냉장고 사진으로 추천받기</h1><p>야채칸 사진을 올리면 채소를 알아보고 만들 수 있는 요리 2가지를 골라 드려요</p></div>
+<ol class="steps3"><li class="{% if step == 1 %}on{% else %}done{% endif %}"><b>1</b>사진 올리기</li><li class="{% if step == 2 %}on{% elif step == 3 %}done{% endif %}"><b>2</b>채소 확인</li><li class="{% if step == 3 %}on{% endif %}"><b>3</b>추천 요리 2가지</li></ol>
+<div class="pw2"><section class="up" aria-label="사진 올리기">
+{% if img_url %}<div class="prev"><img src="{{ img_url }}" alt="올린 냉장고 사진"></div><div class="row" style="margin-top:12px"><a class="btn" href="{% url 'recipe:photo' %}">다른 사진</a></div>
+{% else %}<form method="post" enctype="multipart/form-data" id="upf">{% csrf_token %}
+<label class="drop" for="pfile" id="drop"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="4"/></svg><b id="dropt">야채칸 사진을 끌어다 놓거나 눌러서 고르세요</b><span class="meta">JPG · PNG · 10MB 이하 · 휴대폰에서는 바로 찍을 수 있어요</span></label>
+<input id="pfile" class="sr" type="file" name="photo" accept="image/*" capture="environment" required>
+<button class="btn p lg full" style="margin-top:12px" id="upb" disabled>사진 분석하기</button></form>{% endif %}
+<div class="samples"><b class="meta">시연용 예시 사진으로 해보기</b><div class="smpg">{% for s in samples %}<a class="smpb {% if sample.id == s.id %}on{% endif %}" href="?sample={{ s.id }}&save=1"><img src="{% static 'img/fridge/' %}{{ s.id }}.jpg" alt=""><span>{{ s.title }}</span></a>{% endfor %}</div></div>
+</section>
+<section class="det" aria-label="인식된 채소">
+{% if img_url %}<h2>{% if mode == 'demo' %}사진 속 채소를 골라 주세요{% else %}사진에서 찾은 채소{% endif %}</h2>
+<p class="meta">{% if mode == 'openai' %}AI가 사진에서 찾은 채소예요. 틀린 건 체크를 빼고, 빠진 건 더해 주세요.{% elif mode == 'sample' %}예시 사진의 분석 결과예요. 틀린 건 체크를 빼고, 빠진 건 더해 주세요.{% else %}시연 모드예요 — OPENAI_API_KEY 가 없어서 사진을 분석하지 않았어요. 사진에 보이는 채소를 골라 주세요.{% endif %}</p>
+<form method="get">{% if sample %}<input type="hidden" name="sample" value="{{ sample.id }}">{% endif %}<input type="hidden" name="edit" value="1"><input type="hidden" name="save" value="1">
+<div class="checks">{% for i in chips %}<label><input type="checkbox" name="ing" value="{{ i.id }}" checked> <b>{{ i.name }}</b></label>{% endfor %}</div>
+<details class="vpick-d" {% if not chips %}open{% endif %}><summary class="meta">채소 더하기</summary><div class="checks">{% for v in vegs %}<label><input type="checkbox" name="ing" value="{{ v.id }}"> {{ v.name }}</label>{% endfor %}</div></details>
+<button class="btn p lg full" style="margin-top:16px">이 채소로 추천받기</button></form>
+{% else %}<div class="empty">사진을 올리고 <b>사진 분석하기</b>를 누르면 찾은 채소가 여기에 나와요.</div>{% endif %}
+</section></div>
+
+{% if img_url and ids %}<section class="sec" aria-labelledby="two-h"><div class="rh"><h2 id="two-h">오늘 추천 요리 <span>2</span></h2><span class="meta">{{ chips|join:", " }} 기준</span></div>
+{% if results %}<div class="two">{% for o in results %}<article class="twoc"><span class="rank">{{ forloop.counter }}</span>{% recipe_thumb o.recipe %}<div class="rb"><strong>{{ o.recipe.name }} {% if o.recipe.is_vegan %}<span class="vg">비건</span>{% endif %}</strong><span class="meta">{{ o.recipe.main_type }} · {{ o.recipe.dish_type }} · {{ o.recipe.cuisine }} · {{ o.recipe.cook_time }}분</span>
+<div class="bar"><span><i style="width:{{ o.rate }}%"></i></span><b>재료 일치 {{ o.rate }}%</b></div><span class="lack">{% if o.miss %}부족한 재료 <b>{{ o.miss|join:", " }}</b>{% else %}<em>부족한 재료 없음</em>{% endif %}</span><p class="ai"><b>AI 한마디</b> {{ o.note }}</p>
+<div class="row"><a class="btn p" href="{% url 'recipe:detail' o.recipe.id %}?{% ing_params ids %}">레시피 보기</a>{% if o.miss %}<form method="post" action="{% url 'recipe:add_missing' o.recipe.id %}" class="inline">{% csrf_token %}{% for i in ids %}<input type="hidden" name="ing" value="{{ i }}">{% endfor %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="btn">부족 재료 담기</button></form>{% endif %}{% for k in o.recipe.kits.all %}{% if k.serving_type == '1인분' %}<a class="btn" href="{% url 'shop:kit' k.id %}">밀키트로 사기</a>{% endif %}{% endfor %}</div></div></article>{% endfor %}</div>
+{% else %}<div class="empty">이 채소로 만들 수 있는 요리를 못 찾았어요. 채소를 더해 보세요.</div>{% endif %}
+<div class="row" style="margin-top:16px"><form method="post" action="{% url 'recipe:photo_to_fridge' %}" class="inline">{% csrf_token %}{% for i in ids %}<input type="hidden" name="ing" value="{{ i }}">{% endfor %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="btn">이 채소를 나의 냉장고에 저장</button></form><a class="btn" href="{% url 'recipe:recommend' %}?{% ing_params ids %}&run=1">더 많은 요리 보기</a></div></section>{% endif %}
+</main>
+{% endblock %}
+{% block script %}<script>
+(function () {
+  var f = document.getElementById('pfile'), d = document.getElementById('drop'), b = document.getElementById('upb'), t = document.getElementById('dropt');
+  if (!f) return;
+  function pick(file) { if (!file) return; t.textContent = file.name + ' — 사진 분석하기를 눌러 주세요'; b.disabled = false; }
+  f.addEventListener('change', function () { pick(f.files[0]); });
+  d.addEventListener('dragover', function (e) { e.preventDefault(); d.classList.add('over'); });
+  d.addEventListener('dragleave', function () { d.classList.remove('over'); });
+  d.addEventListener('drop', function (e) { e.preventDefault(); d.classList.remove('over'); f.files = e.dataTransfer.files; pick(f.files[0]); });
+  document.getElementById('upf').addEventListener('submit', function () { b.disabled = true; b.textContent = '야채칸을 살펴보는 중…'; });
+})();
+</script>{% endblock %}
